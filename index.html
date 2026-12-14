@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="扮演學分抵免申請人，點開代理人、訊息與查核報告，從一件校園個案認識 Agent2Agent。">
+<title>A2A Lab｜學分抵免模擬</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%235b50e6'/%3E%3Cpath d='M7 22 15 8M25 10 17 24' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1e2644;--mut:#606d87;--p:#5946d9;--light:#f0eeff;--line:#e1e5f0;--wave:#007d71;--mint:#e2f8f0;--sh:0 3px 12px #18276406,0 1px 2px #18276405;--rad:20px;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;background:#f5f7fc;color:var(--ink);font-synthesis:weight}
+body{margin:0;line-height:1.55}h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}button,a,input,select{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button{cursor:pointer;border:0;background:transparent;padding:0;display:inline-flex;gap:.5rem;align-items:center;justify-content:center;font-weight:600;transition:background .17s,color .17s,box-shadow .17s,transform .17s}button:disabled{cursor:default}button:hover:not(:disabled),a:hover{color:var(--p)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #796fff;outline-offset:3px}button:active:not(:disabled){transform:scale(.98)}a{display:inline-flex;align-items:center;gap:5px;color:var(--p);text-underline-offset:4px;text-decoration-thickness:1px}svg{display:block;flex-shrink:0}svg.ic{width:1.23em;height:1.23em}b,strong{font-weight:700}[hidden]{display:none!important}.sr-only,.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}.skip:focus{background:white;padding:10px}.wrap{max-width:1380px;width:92%;margin:auto}
+.top{background:#fff;border-bottom:1px solid var(--line)}.topin,.row,.pagehead,.brand,.tools,.title,.maphead,.legend,.clock,footer,footer>*,.captext,.tags,.steps,.loggroup,.logitem,.metr{display:flex;align-items:center}.topin,.pagehead,footer,.metr{justify-content:space-between}.topin{height:76px}.brand{gap:12px}.brand b{font:800 1.55rem/1.2 Arial,sans-serif;letter-spacing:-1px}.brand span{border-left:1px solid #d0d6e4;padding-left:17px;margin-left:5px;color:#57627d;font-weight:600;font-size:.975rem;letter-spacing:.04em}.tools{gap:10px}.tools button,.legend button{font-size:.94rem;color:#49546e}.quiet,.square{border-radius:10px;min-height:40px;padding:7px 12px}.quiet:hover,.square:hover,.legend button:hover{background:#f4f3ff}.count{color:var(--p);background:var(--light);border-radius:7px;font-size:.8125rem;font-weight:700;min-width:51px;padding:2px 6px;font-variant-numeric:tabular-nums}.square{width:40px;padding:0;color:var(--mut)}.square .ic{width:20px;height:20px}.divider{height:23px;border-left:1px solid var(--line);margin:0 3px}
+.pagehead{margin:29px 0 23px;gap:16px}.title{gap:16px}.title h1{letter-spacing:.01em;font-size:clamp(1.62rem,2.2vw,2.05rem);line-height:1.4}.clock{gap:6px;font-size:.9rem;font-weight:600;color:#596580;background:#e9eef8;padding:5px 11px;border-radius:22px}nav{display:flex;align-items:center;gap:4px;padding:5px;background:#e9edf6;border-radius:14px}nav button{height:39px;border-radius:10px;color:#62708a;font-weight:600;font-size:.965rem;padding:0 20px}nav button[aria-current]{color:var(--p);background:white;box-shadow:0 1px 5px #3d4a8024}nav button:not([aria-current]):hover{background:#f7f8ff}
+#board{display:grid;grid-template-columns:minmax(0,1fr) clamp(352px,29vw,405px);gap:22px}.panel{background:#fff;border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--sh);min-width:0}h2{display:flex;gap:9px;align-items:center;font-size:1.16rem;font-weight:700}h2>.ic{color:var(--p)}.map{display:flex;flex-direction:column;overflow:hidden;position:relative;isolation:isolate}.maphead{padding:13px 20px 13px 24px;gap:12px;border-bottom:1px solid var(--line)}.legend{margin-left:auto;gap:7px}.legend button{border-radius:8px;padding:6px 8px;font:600 .86rem Arial,sans-serif}.legend i{display:block;width:23px;border-top:2.5px solid #7863eb}.legend button+button i{border-top:2.5px dashed #1eac9a}
+#plot{position:relative;isolation:isolate;flex:1;container-type:inline-size;background-color:#fafbff;background-image:radial-gradient(#d9dff2 .95px,transparent 1.15px),radial-gradient(ellipse at 44% 40%,#f3f1ffb0,transparent 64%);background-size:18px 18px,100% 100%;min-height:347px;--pic:clamp(112px,17.4cqw,173px)}
+#wires{position:absolute;inset:0;overflow:visible;z-index:0;pointer-events:none}.actor,.object,.wire-label,#packet{position:absolute;z-index:2;transform:translate(-50%,-50%)!important}.actor{top:50%;flex-direction:column;font-size:1.04rem;gap:0;border-radius:16px;white-space:nowrap;line-height:1.5}.actor b{margin:7px 0 2px}.actor b span{font-size:.93em;margin-left:-3px}.actor small{color:var(--mut);font:500 .874rem/1.35 Arial,sans-serif}.user{left:13.3%}.bot-a{left:38%}.bot-b{left:62.4%}.db{left:86.7%}.portrait{width:var(--pic);height:auto;filter:drop-shadow(0 5px 4px #2535960a);transition:transform .22s,filter .2s}.actor .eye{transform-origin:center;animation:blink 7s infinite}.bot-b .eye{animation-delay:1.8s}@keyframes blink{0%,94%,98%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}.actor:hover .portrait,.actor:focus-visible .portrait,.actor.hit .portrait{transform:translateY(-4px) scale(1.055);filter:drop-shadow(0 7px 6px #4439c330)}.actor.hit b{color:var(--p)}
+.object,.wire-label{line-height:1.3;background:white;border:1px solid #d8dff0;border-radius:10px;box-shadow:0 2px 5px #2e40740c;white-space:nowrap;font-size:.895rem}.object{padding:8px 12px;top:14%;color:#394461}.object:hover,.wire-label:hover{box-shadow:0 1px 0 2px #beb5ff;border-color:transparent}.talk{left:13.3%;border-radius:13px}.talk:after{content:"";position:absolute;left:47%;bottom:-6px;width:10px;height:10px;background:#fff;transform:rotate(45deg);border-right:1px solid #d8dff0;border-bottom:1px solid #d8dff0}.agentcard{left:62.4%}.agentcard .ic{color:var(--p);width:20px;height:18px}.wire-label{font:700 .84rem/1.3 Arial;padding:5px 9px;border-radius:9px}.purple{color:#5742c7;background:#f0ecff;border-color:#cabffd}.sea,.sea:hover{color:#007668!important;background:#e2f8f3;border-color:#92daca}.submitline{padding:6px;color:#62718b}.submitline .ic{width:18px;height:18px}#packet{z-index:5;padding:7px;border-radius:12px;background:var(--p);color:white;box-shadow:0 0 0 5px #998aff45,0 5px 14px #332aba46;cursor:zoom-in}#packet .ic{width:23px;height:23px}#packet.mcp{background:var(--wave);box-shadow:0 0 0 5px #5acce154}#packet:hover{color:white}
+.mapbottom{min-height:66px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 21px;color:#556280;font-size:.944rem}.captext{gap:10px}.captext .ic{color:var(--p);width:20px;height:20px}.mapbottom .ctrl{display:flex;gap:5px;flex-shrink:0}.ctrl button{min-height:34px;border-radius:9px;padding:6px 10px;font-size:.89rem;color:var(--p);background:var(--light)}.ctrl button:hover{background:#e2dcff}.map.focused{position:fixed;z-index:50;inset:12px;box-shadow:0 0 0 99px #192146a1}.focused #plot{--pic:clamp(130px,18cqw,216px)}.focused .actor{font-size:1.2rem}
+.action{padding:25px 26px;display:flex;flex-direction:column;gap:15px}.steps{gap:6px}.steps i{display:block;flex:1;height:5px;border-radius:5px;background:#e8eaf4}.steps i.done{background:#6553e7}.stepno{display:flex;align-items:center;justify-content:space-between;color:var(--p);font-size:.9rem;font-weight:700;margin-bottom:11px}.stepno>span{color:#687289;font-weight:500}.action h2,.quiz h2{font-size:1.44rem;line-height:1.45}.action p,.modaltext{color:#56627c}.action h2+p{margin-top:6px}.ticket{background:#f8f9fd;border:1px solid #e7eaf4;border-radius:14px;padding:15px 17px;display:grid;gap:10px;font-size:.96rem}.ticket>div,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px}.ticket span,.pair span{color:#606c85}.ticket b{text-align:right;overflow-wrap:anywhere}.ticket .sum{border-top:1px dashed #ced5e9;padding-top:10px;margin-top:1px}.big{font:700 1.5rem/1.24 Arial;vertical-align:-1px}.pending{color:#926310;background:#fff1cf;font-size:.84rem;padding:3px 8px;border-radius:6px}.purple-text{color:var(--p)}.green-text{color:var(--wave)}.action .push{margin-top:auto;display:grid;gap:9px}.primary,.secondary,.soft{border-radius:12px;min-height:49px;padding:10px 18px;font-size:1rem;gap:9px}.primary{color:white;background:#5946dc;box-shadow:0 3px 6px #5341b61c}.primary:not(:disabled):hover{color:white;background:#4935c7;box-shadow:0 4px 10px #5041bc33}.primary:disabled{opacity:.55}.secondary{background:white;border:1px solid #d9dff0}.secondary:hover,.soft:hover{background:#f6f5ff}.soft{color:var(--p);background:#eeeaff}.link{color:var(--p);font-size:.93rem}.link:hover{text-decoration:underline;text-underline-offset:4px}.tip,.note{padding:14px 16px;background:#f1efff;border-radius:13px;font-size:.95rem;color:#423c75}.tip{display:flex;gap:9px;align-items:flex-start}.tip svg{margin-top:2px}.donebox{background:#e7f9f3;color:#116759}.status{font:600 .83rem/1.4 ui-monospace,Consolas,monospace;padding:4px 8px;border-radius:6px;display:inline-flex;align-items:center;gap:6px;width:fit-content;background:#ecefff;color:#4745af}.status.wait{background:#fff1d5;color:#8f5100}.status.finished{background:#def7ec;color:#0e7259}
+.log{grid-column:1/-1;overflow:hidden}.loghead{padding:18px 24px;justify-content:space-between;gap:15px}.loghead h2 span{font-size:.85rem;color:var(--mut);background:#f0f3fa;border-radius:7px;padding:1px 8px;line-height:1.6}.loghead button{font-size:.9rem;color:var(--p);min-height:30px}.logitem{display:grid;grid-template-columns:35px minmax(148px,18%) minmax(0,1fr) 125px minmax(60px,9%);width:100%;padding:16px 24px;border-top:1px solid #e9ecf5;gap:16px;font-size:.963rem;text-align:left;font-weight:500}.logitem:hover{background:#f8f8ff}.logitem .kind{color:#52617e;font:600 .834rem/1.4 Arial,sans-serif}.logitem .target{font-weight:600;color:#495573;display:flex;gap:7px;align-items:center}.target .ic{width:16px}.logitem .info{color:#69728a;font-size:.9rem;display:flex;gap:5px;justify-content:flex-end;align-items:center}.logitem .iconbg{background:#f0edff;color:#594cc9;border-radius:10px;width:34px;height:34px;display:grid;place-items:center}.iconbg.input{background:#fff0d8;color:#986017}.iconbg.mcp{background:#dcf7f2;color:var(--wave)}.metanote{color:var(--mut);font-size:.86rem}.row.tight{gap:8px}.row.wraprow{gap:8px;flex-wrap:wrap}.logitem.selected{background:#f7f6ff}
+footer{margin:24px 0 30px;color:#727e95;font-size:.875rem;gap:10px;flex-wrap:wrap}footer>*{gap:7px}footer a,footer button{color:inherit;text-decoration:none;font-weight:500}footer a{margin-right:14px}footer .ic{width:16px;height:16px}footer b{margin:0 2px}
+
+body:has(dialog[open]),body.focus-mode{overflow:hidden}
+dialog{margin:auto;border:0;border-radius:22px;max-width:calc(100% - 24px);width:590px;color:var(--ink);padding:0;max-height:90vh;max-height:90dvh;box-shadow:0 20px 100px #16215242;overscroll-behavior:contain}dialog::backdrop{background:#18204466;backdrop-filter:blur(3px)}.modhead,.modfoot{position:sticky;background:white;padding:16px 26px;display:flex;align-items:center;justify-content:space-between;z-index:3}.modhead{top:0;border-bottom:1px solid var(--line)}.modhead h2{font-size:1.3rem}.modfoot{bottom:0;border-top:1px solid var(--line);gap:9px;justify-content:flex-end}.modfoot button{min-height:42px;font-size:.94rem}.modbody{padding:24px 27px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}.modbody h3{color:var(--p);font-size:1.18rem;line-height:1.45}.modbody h4{font-size:1.02rem}.modbody p{line-height:1.72;color:#4c5974}.modbody h3+p,.modbody h4+p{margin-top:7px}.def{display:flex;align-items:center;gap:20px}.def .portrait{width:100px;flex-shrink:0}.modbody progress{width:100%;height:9px;accent-color:var(--p)}details{background:#f5f6fb;border-radius:12px}summary{list-style:none;border-radius:12px;display:flex;align-items:center;gap:8px;color:var(--p);font-size:.95rem;font-weight:650;padding:13px 14px;cursor:pointer}summary::-webkit-details-marker{display:none}summary:after{content:"＋";margin-left:auto}details[open] summary:after{content:"－"}pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;background:#202843;color:#edecff;padding:18px;font: .89rem/1.7 Consolas,monospace;border-radius:11px}.tags,.readings{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.tag{font-size:.9rem;color:#5143bf;background:var(--light);padding:7px 12px;border-radius:9px}.tag:hover{background:#e4dfff}.gloss{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.gloss button{font-size:.94rem;justify-content:space-between;text-align:left;padding:11px 13px;border:1px solid var(--line);border-radius:11px}.gloss small{display:block;font-size:.88rem;font-weight:500;color:var(--mut)}.gloss .ic{color:#71819d}.gloss .yes .ic{color:var(--wave)}.gloss button:hover{border-color:#b8afff}.guide>div{display:grid;grid-template-columns:75px 1fr;gap:13px;border-bottom:1px solid var(--line);padding:12px 0}.guide>div>b{color:var(--p);font-size:.915rem}.guide>div p{margin-top:3px;font-size:.96rem}.offline{display:flex;justify-content:center;text-decoration:none;font-weight:600;align-items:center}.readings{gap:8px 20px;font-size:.94rem}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.choices button{padding:10px 0;border-radius:9px;border:1px solid #dce0ed;font-size:.925rem}.choices button[aria-pressed=true]{background:#efedff;border-color:var(--p);color:var(--p)}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}td,th{font-size:.94rem;padding:11px 24px;border-top:1px solid var(--line)}th{background:#fafbfe;color:#58647f;font-weight:600}.tablewrap{overflow-x:auto}tr.active{background:#f5f4ff;color:var(--p);font-weight:700}td button{min-width:90px;justify-content:flex-start;min-height:32px;color:var(--p)}.footnote{color:var(--mut);font-size:.91rem;border-top:1px solid var(--line);padding:17px 24px}
+.quiz{margin:30px auto 42px;max-width:830px;padding:clamp(22px,4%,45px)}.quiz h2{margin:32px 0 24px}.options{display:grid;gap:13px;margin-bottom:24px}.options button{text-align:left;justify-content:flex-start;padding:16px 17px;border-radius:15px;border:1px solid #dfe2ec;gap:16px;min-height:68px;font-weight:500}.options button b{width:32px;height:32px;color:#5546c9;background:var(--light);border-radius:9px;display:grid;place-items:center;flex-shrink:0}.options button:not(:disabled):hover{border-color:#897cea;background:#f7f6ff}.options button.correct{background:#eafaf6;border-color:#6ac7b5;color:#126355}.options button.wrong{background:#fff5f2;border-color:#fcad98;color:#953818}.options .ic{margin-left:auto}.feedback{background:#f5f6fc;padding:16px 18px;border-radius:14px;margin-bottom:20px}.feedback p{margin-top:4px}.feedback b{color:var(--p)}.feedback.donebox b{color:var(--wave)}.end{display:flex;align-items:center;flex-direction:column;gap:14px}.end h2{margin:0}.seal{background:var(--mint);border-radius:50%;color:var(--wave);padding:14px;font-size:1.8rem}.review{margin:7px 0}.review button{display:grid;grid-template-columns:76px minmax(0,1fr) 24px;width:100%;text-align:left;align-items:start;padding:16px 3px;border-top:1px solid var(--line);gap:16px}.review button small{display:block;font-weight:400;font-size:.92rem;color:var(--mut);margin-top:5px}.ok,.miss{font-size:.87rem;background:var(--mint);color:#006950;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;padding:4px}.miss{background:#fff1d8;color:#805313}
+@media(min-width:1330px){#plot{min-height:390px}.action{gap:18px;padding:27px 30px}.ticket{gap:12px}.object{top:13%}}
+@media(max-width:1170px){.wrap{width:94%}#board{grid-template-columns:minmax(0,1fr) 335px;gap:16px}.action{padding:22px 21px;gap:13px}.object{font-size:.845rem;padding:8px 10px}.actor{font-size:.95rem}.mapbottom{padding:11px 16px}.actor small{font-size:.822rem}.action h2{font-size:1.34rem}.logitem{grid-template-columns:32px 155px minmax(0,1fr) 105px 68px;gap:11px}#plot{--pic:clamp(94px,16.5cqw,144px)}.maphead{padding:10px 15px 10px 19px}.wire-label{font-size:.79rem;padding:5px 7px}}
+@media(max-width:1000px){.topin{height:66px}.pagehead{margin:21px 0 17px}.brand span{display:none}#board{grid-template-columns:1fr}.action{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:14px 22px;padding:21px 24px}.action>div:first-child{grid-column:1/-1}.action .push{grid-column:1/-1;grid-template-columns:1fr}.action .push button{width:100%}.action .choices{align-self:center}.action .ticket{grid-row:auto /span 2}.action>p{align-self:center}#plot{min-height:325px;--pic:clamp(100px,16cqw,143px)}.object{top:12%}.action>button{align-self:end}.mapbottom{min-height:56px}.logitem{grid-template-columns:32px 140px 1fr 58px}.logitem .kind{display:none}.top .quiet{padding:6px 8px}nav button{padding:0 14px}.legend button{min-height:36px}.maphead{padding:8px 16px}.stepno{margin-bottom:8px}.loghead{padding:14px 20px}.title{gap:12px}}
+@media(max-width:780px){.pagehead{flex-wrap:wrap;gap:15px}.pagehead nav{width:100%}.pagehead nav button{flex:1;padding:0 5px;font-size:.94rem}.brand b{font-size:1.35rem}.brand{gap:7px}.brand>svg{width:34px;height:34px}.tools{gap:4px}.tools button{font-size:.875rem}.title h1{font-size:1.58rem}.wrap{width:94%}.action{gap:14px;padding:20px}.mapbottom{font-size:.9rem;flex-wrap:wrap;gap:7px}.logitem{grid-template-columns:35px 1fr 60px;gap:5px 13px;padding:14px 18px}.logitem .target{grid-column:2;grid-row:1}.logitem .info{grid-column:3;grid-row:1}.logitem .iconbg{grid-row:1/3}.logitem span:nth-child(3){grid-column:2/-1;grid-row:2}.actor small{font-size:.805rem}td,th{padding:11px 14px}.tools .divider{display:none}.clock{font-size:.86rem}footer{font-size:.82rem}}
+@media(max-width:640px){.topin{height:62px}.brand b{font-size:1.17rem}.brand svg{width:31px}.tools .count{display:none}.tools .ic{width:19px;height:19px}.tools .quiet{font-size:.83rem;padding:6px 4px;gap:4px}.tools .square{width:34px}.action{display:flex;gap:13px;padding:19px}.action>button{align-self:stretch}.title h1{font-size:1.45rem}.pagehead{margin:16px 0 14px;gap:12px}.pagehead nav{gap:2px;padding:4px}.pagehead nav button{font-size:.875rem;gap:5px;height:38px}.maphead h2,.loghead h2{font-size:1.05rem;gap:6px}.maphead{padding:7px 9px 7px 14px;gap:4px}.legend{gap:0}.legend i{width:15px}.legend button{font-size:.78rem;padding:6px;gap:4px}.maphead .square{min-height:36px;width:34px}.mapbottom{padding:13px;gap:9px}.mapbottom .ctrl:not(:empty){margin-left:auto}.mapbottom .ctrl button{min-height:40px}#board{gap:14px}.clock{padding:4px 10px}.loghead{gap:4px;padding:13px 14px}.loghead button{font-size:.84rem}.logitem{font-size:.93rem}.logitem .info{font-size:.85rem}.modhead,.modfoot{padding:12px 17px}.modbody{padding:20px 17px}.modbody h3{font-size:1.1rem}.def .portrait{width:78px}.def{gap:12px}.gloss{grid-template-columns:1fr}.modhead h2{font-size:1.13rem}.guide>div{grid-template-columns:63px 1fr;gap:10px}.guide>div>b{font-size:.845rem}.quiz{margin-top:12px;padding:18px}.quiz h2{font-size:1.19rem;margin:22px 0}.review button{grid-template-columns:66px 1fr;gap:10px;font-size:.93rem}.review button>.ic{display:none}.review button small{font-size:.875rem}.review .miss{font-size:.8rem}.quiz .metr{gap:9px}.quiz .primary,.quiz .secondary{padding:10px 13px}.options button{padding:13px;gap:11px}.summary{font-size:.92rem}.footer{padding-inline:7px}}
+@container (max-width:599px){
+ .map #plot .actor{gap:0;font-size:.94rem;--pic:clamp(87px,25cqw,107px)}
+ .actor.user,.actor.db{left:24%}.actor.bot-a,.actor.bot-b{left:76%}
+ .actor.user,.actor.bot-a{top:28%}.actor.bot-b,.actor.db{top:79%}
+ .talk{top:6.8%;left:24%;font-size:.825rem;padding:7px 9px}.agentcard{top:51%;left:24%;font-size:.825rem;padding:7px 9px}
+ .map #plot .actor b{margin-top:1px}.actor small{font-size:.805rem}
+ .object:before,.wire-label:before{content:"";position:absolute;inset:-6px}
+}
+@media(max-width:640px){#plot{min-height:450px}.map.focused{inset:5px}.map.focused #plot{min-height:410px}.map.focused{overflow:auto}}
+@media(max-width:370px){.brand>svg{width:27px}.brand b{font-size:1.07rem}.tools .quiet{font-size:.795rem}.tools .quiet .ic{display:none}.maphead h2 svg,.pagehead nav button svg{display:none}.modfoot button{padding:9px 13px}.clock{font-size:.8rem}}
+@media(max-height:620px){.map.focused{overflow:auto}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.phaseChip{top:89%;left:62.4%;color:var(--wave);background:#e9fcf6;border-color:#a1e2d3}.phaseChip.open{color:var(--p);background:#f1eeff;border-color:#d0caf9}.phaseChip.hold{color:#855118;background:#fff7e7;border-color:#eccf9f}
+@media(max-width:1000px){.phaseChip{top:91%;font-size:.84rem}}
+@container (max-width:599px){.phaseChip{left:76%;top:6.8%;font-size:.79rem;gap:4px;padding:7px}.agentcard{left:24%;top:51%}}
+@container (max-width:332px){.object{font-size:.77rem;padding:6px 8px}.phaseChip .ic{display:none}}
+@media(min-width:641px) and (max-width:670px){#plot{min-height:338px}}
+@media(min-width:1001px) and (max-width:1100px){.object{top:17%}.phaseChip{top:84%}}
+@media(max-width:1000px) and (min-width:641px){.action .push{grid-row:auto}.action .ticket{grid-row:auto/span 2}}
+
+/* Three pause points share the same action panel as the simulation. */
+.action{scroll-margin-top:12px}.action:focus{outline:none}.action.at-exercise{gap:15px;display:flex;align-items:stretch}.poe-header .stepno{margin-bottom:12px}
+.poe-track{display:flex;list-style:none;gap:6px;padding:0;background:#f3f5fb;border-radius:12px;padding:4px}
+.poe-track li{flex:1;display:flex;gap:6px;align-items:center;justify-content:center;color:#67728b;font-weight:600;font-size:.91rem;border-radius:9px;min-height:35px;padding:4px 0}.poe-track li[aria-current]{background:#fff;color:var(--p);box-shadow:0 1px 4px #30396722}.poe-track li.past{color:var(--wave)}
+.poe-choices{padding:0;margin:0;display:grid;gap:9px;min-width:0;border:0}.poe-option{border-radius:12px;border:1px solid #dbe0ef;display:flex;gap:11px;align-items:center;font-weight:500;cursor:pointer;padding:10px 13px;min-height:47px;background:#fff;color:#313b59}.poe-option:hover{background:#f8f7ff;border-color:#bbb4f1}.poe-option:has(:checked){background:#f4f1ff;border-color:var(--p);box-shadow:inset 0 0 0 1px var(--p);color:#4433b2}.poe-option input,.oral input{margin:0;accent-color:var(--p);width:18px;height:18px;flex-shrink:0;cursor:pointer}
+.at-exercise h2{font-size:1.33rem}.facts{background:#f7f9fc;border-radius:13px;padding:14px 15px;display:grid;gap:10px;font-size:.9375rem}.facts>div{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 8px}.facts>div span{color:#53607b}.facts b{color:#166859}.facts button{justify-self:start;padding-top:10px;border-top:1px solid var(--line);width:100%;justify-content:start}
+.writing label{font-size:.94rem;font-weight:600;color:var(--ink)}.writing textarea{padding:10px 13px;margin:7px 0 0;resize:vertical;width:100%;min-height:110px;max-height:220px;border-radius:13px;border:1px solid #cbd3e5;display:block;font:inherit;line-height:1.6;color:var(--ink)}.writing textarea:focus{border-color:var(--p);outline:3px solid #f0edff}.writing textarea:disabled{color:#697994;background:#f4f6fa}.writing textarea::placeholder{color:#717891}.writing .metanote{text-align:right;margin:4px 2px 0;font-variant-numeric:tabular-nums}
+.oral{font-size:.93rem;color:#465270;display:flex;align-items:center;gap:10px;cursor:pointer;padding:6px 0}.note-actions{justify-content:space-between;gap:8px;flex-wrap:wrap}.note-actions .tag{font-size:.88rem}.entry,.ev{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:17px}.entry h4{font-size:.92rem;margin-top:4px}.entry h4+p{margin-top:0}.preserve{white-space:pre-wrap;overflow-wrap:anywhere}.ev .metanote{color:var(--p)}.log-tools{display:flex;align-items:center;gap:22px}.highlight{box-shadow:0 0 0 4px #dad4ff;border-color:#9085ea}.map .ctrl{flex-wrap:wrap}#action>.link{align-self:flex-start;justify-content:flex-start}
+@media(max-width:1000px){.action.at-exercise{display:flex;gap:14px}.at-exercise .poe-choices{grid-template-columns:1fr}.writing textarea{min-height:90px}.log-tools{gap:13px}.at-exercise .push{display:flex;flex-direction:column}}
+@media(max-width:640px){.loghead{flex-wrap:wrap;gap:6px 12px}.log-tools{gap:12px}.loghead button{font-size:.86rem;min-height:37px;gap:5px}.log-tools button .ic{display:none}.poe-option{font-size:.97rem;min-height:47px}.at-exercise h2{font-size:1.24rem}.poe-track li{gap:4px}.stepno{font-size:.89rem}.captext{font-size:.9rem}.mapbottom .ctrl button{min-height:42px}}
+@media(max-width:410px){.loghead button{font-size:.825rem}.loghead .ic{display:none}.log-tools{gap:10px}.poe-option{padding:10px 11px}.note-actions{gap:12px}.stepno{font-size:.865rem}}
+@media(max-width:360px){.log-tools{justify-content:space-between;width:100%}.stepno{flex-wrap:wrap}.poe-track li .ic{display:none}.note-actions .link{font-size:.875rem}}
+
+
+@media(min-width:1001px){.map:not(.focused) [data-do="locate"]{display:none}}
+
+/* The two answers stay aligned at all stages and in the review. */
+.prediction{--tone:#086451;--tint:#e7f8f1;--edge:#bde6da;display:grid;gap:10px;min-width:0}
+.prediction.missed{--tone:#a53428;--tint:#fff1ed;--edge:#f4c9bd}
+.verdict{color:var(--tone);display:flex;align-items:center;gap:9px;line-height:1.3}
+.verdict strong{font-size:1.22rem;font-weight:750}
+.verdict>span{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--tone);color:white}
+.verdict .ic{width:17px;height:17px;stroke-width:3}
+.answer-pair{display:grid;gap:5px}
+.answer-line{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 12px;border-radius:10px;line-height:1.5;color:#095d4c;background:#e7f8f1;border:1px solid #bde6da}
+.answer-line dt{display:flex;align-items:center;gap:5px;font-size:.875rem;font-weight:650;white-space:nowrap}
+.answer-line .ic{height:16px;width:16px;stroke-width:2.6}
+.answer-line dd{font-weight:650;overflow-wrap:anywhere;font-size:1rem}
+.missed .my-answer{background:var(--tint);color:var(--tone);border-color:var(--edge)}
+.aligned .my-answer{background:#f3f5fb;border-color:#e1e6f1;color:#394766}
+.prediction .diagnosis{line-height:1.6;color:#394663;font-size:1rem;margin:0;overflow-wrap:anywhere}
+.diagnosis>b{color:var(--tone);margin-right:.31em;font-weight:700}
+#action.at-exercise:has(.prediction){gap:13px}
+.at-exercise:has(.prediction) h2{font-size:1.14rem}
+.at-exercise:has(.prediction) h2+p{margin-top:3px}
+.at-exercise .facts{gap:6px;padding:11px 14px}
+.at-exercise .facts button{padding-top:9px;margin-top:3px}
+.correction h3,.own-reason h3{font-size:1.05rem}
+.correction h3{color:#4934b6}
+.correction p,.own-reason p{font-size:1rem;line-height:1.62;margin-top:4px;color:#43516d;overflow-wrap:anywhere}
+.own-reason{padding-top:11px;border-top:1px solid var(--line)}
+.own-reason p{max-height:9.6em;overflow:auto}
+.entry,.ev{grid-template-columns:minmax(0,1fr)}
+.entry .prediction{margin:5px 0 6px}
+.entry .verdict strong{font-size:1.06rem}
+.entry .verdict>span{width:22px;height:22px}
+.entry .verdict .ic{width:15px;height:15px}
+.reflection>div{padding:0 15px 15px}
+.reflection h4{font-size:.94rem;margin:12px 0 0}
+.reflection h4:first-child{margin-top:0}
+.reflection h4+p{margin-top:3px}
+@media(max-width:1170px){.answer-line{gap:9px;padding:9px 10px}}
+@media(max-width:640px){.verdict strong{font-size:1.15rem}.poe-track li{font-size:.915rem}.prediction{gap:9px}}
+@media(max-width:370px){.answer-line{gap:7px;padding:9px 8px}.answer-line dt{gap:3px}.answer-line .ic{width:14px;height:14px}}
+
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳至模擬內容</a>
+<header class="top"><div class="wrap topin">
+  <div class="brand"><svg viewBox="0 0 44 44" width="42" height="42" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#5849dc"/><path d="m9.5 27 8.3-14.5 8.4 17L35 15" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="10" cy="27" r="4.3" fill="white"/><circle cx="18" cy="13" r="4.2" fill="#c0b7ff"/><circle cx="26" cy="29" r="4" fill="white"/><circle cx="34" cy="16" r="4" fill="#69edcc"/></svg><b>A2A Lab</b><span>代理人協作實驗室</span></div>
+  <div class="tools">
+    <button class="quiet" data-do="glossary" aria-label="名詞圖鑑"><i data-i="book"></i><span>名詞圖鑑</span><span class="count" id="count">0 / 20</span></button>
+    <button class="quiet" data-do="guide"><i data-i="teacher"></i><span>教學指南</span></button>
+    <span class="divider"></span><button class="square" data-do="restart" title="重新開始" aria-label="重新開始"><i data-i="reset"></i></button>
+  </div>
+</div></header>
+<main id="main" class="wrap">
+  <div class="pagehead">
+    <div class="title"><h1>學分抵免模擬</h1><span class="clock"><i data-i="clock"></i>30 分鐘</span></div>
+    <nav id="modes" aria-label="學習活動">
+      <button data-nav="lab" aria-current="page"><i data-i="flow"></i>協作模擬</button>
+      <button data-nav="compare"><i data-i="compare"></i>情境比較</button>
+      <button data-nav="quiz"><i data-i="quiz"></i>隨堂挑戰</button>
+    </nav>
+  </div>
+  <section id="board" aria-label="學分抵免實驗">
+    <section class="panel map" id="map">
+      <div class="row maphead"><h2><i data-i="map"></i>協作地圖</h2>
+        <div class="legend"><button data-detail="a2a"><i></i>A2A</button><button data-detail="mcp"><i></i>MCP</button></div>
+        <button class="square" title="放大地圖" aria-label="放大地圖" data-do="expand"><i data-i="expand"></i></button>
+      </div>
+      <div id="plot">
+        <svg id="wires" aria-hidden="true" width="100%" height="100%"></svg>
+        <button class="actor user" id="actor-u" data-detail="user"><svg class="portrait" viewBox="0 0 168 170" aria-hidden="true"><defs><linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffdeaa"/><stop offset="1" stop-color="#ffbb88"/></linearGradient><linearGradient id="coat" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe77b"/><stop offset="1" stop-color="#ffad22"/></linearGradient><linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6e74a4"/><stop offset="1" stop-color="#333353"/></linearGradient></defs>
+      <g stroke-linejoin="round" stroke-linecap="round">
+   <circle cx="84" cy="90" r="71" fill="#ffedce"/>
+   <circle cx="84" cy="90" r="64" fill="#ffe4ad"/>
+   <ellipse cx="84" cy="155" rx="49" ry="7" fill="#7c6124" opacity=".14"/>
+   <g stroke="#30304a" stroke-width="2.7">
+   <path d="M43 141q-3-28 10-30l43-1q25 0 23 29l-5 10-62 1z" fill="#4a548c"/>
+   <path d="M43 151q0-20 14-28-11-15 5-18h47q14 4 3 18 14 7 14 28c-16 12-68 12-83 0Z" fill="url(#coat)"/>
+   <path d="M59 124q5 1 24 16 18-15 27-16M60 144l-1 11m50-11 1 11" fill="none"/>
+   <path d="M75 135v12m18-12v12" stroke="#fff5dc" stroke-width="3.6"/>
+   <path d="M73 109v11q2 8 12 11 9-4 10-11v-12" fill="#efa773"/>
+   <path d="M43 83q-11-7-6-21l10-19 64-8q29 7 15 52Z" fill="#2a2c42"/>
+   <path d="M48 78c-14-9-19 17 2 18 5 34 72 35 74-2 17 2 20-23 1-18v-8q-3-23-38-23-37-1-39 33Z" fill="url(#skin)"/>
+   <path d="M45 81C32 53 51 31 87 33c31 0 52 15 38 49-3 0-7-10-8-18l-10-7q-3 12-20 13l4-10Q79 72 60 71l4-9q-9 9-11 21Z" fill="#353548"/>
+   <path d="M47 52l1-18h73l1 18q-34-13-75 0" fill="#373758"/>
+   <path d="m19 30 64-21 65 21-65 19Z" fill="url(#cap)"/>
+   <path d="M35 36v20" fill="none" stroke="#ed9d26" stroke-width="3"/>
+   <path d="M31 68q-1-17 4-17t4 17Z" fill="#ffbd34" stroke-width="2"/>
+   </g>
+   <g fill="#ee8662" opacity=".48"><ellipse cx="61" cy="97" rx="7" ry="4"/><ellipse cx="111" cy="97" rx="7" ry="4"/></g>
+   <g fill="#29273c"><ellipse cx="68" cy="87" rx="3.6" ry="5.5"/><ellipse cx="104" cy="87" rx="3.6" ry="5.5"/></g>
+   <path d="M79 99q7 7 14 0" stroke="#733d38" stroke-width="2.9" fill="none"/>
+   <path d="M47 27 84 16" stroke="#a4a6d6" stroke-width="2.5"/>
+   <path d="M138 103v14m-7-7h14M28 93v8m-4-4h8" stroke="#eb9e24" stroke-width="3"/>
+</g></svg><b>申請人<span>（你）</span></b><small>User</small></button>
+        <button class="actor bot-a" id="actor-a" data-detail="client"><svg class="portrait" viewBox="0 0 168 170" aria-hidden="true"><defs><linearGradient id="ashell" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#adadff"/><stop offset="1" stop-color="#4d43cb"/></linearGradient><linearGradient id="avisor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#272758"/><stop offset="1" stop-color="#121d3d"/></linearGradient><linearGradient id="abody" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e5e2ff"/></linearGradient><linearGradient id="acolor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7066f4"/><stop offset="1" stop-color="#4d43cb"/></linearGradient></defs>
+      <g stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="84" cy="88" r="71" fill="#e5e2ff"/>
+    <ellipse cx="84" cy="155" rx="47" ry="7" fill="#4d43cb" opacity=".15"/>
+    <g stroke="#303066" stroke-width="2.7">
+      <path d="M71 121q-22 10-21-4l8-16 17 8m22 12q22 10 21-4l-8-16-17 8" fill="#7066f4"/>
+      <path d="M58 117q-20 6-20 25 4 11 15 3l12-19m42-9q21 6 20 25-3 11-14 3l-10-18" fill="url(#abody)"/>
+      <path d="M61 116c-11 5-6 31 7 36q17 5 32 0c15-5 17-31 8-36Z" fill="url(#abody)"/>
+      <path d="M63 117q20 11 42 0" stroke="#4d43cb" stroke-width="4.5" fill="none"/>
+      <path d="M84 43V19" stroke-width="4.6"/>
+      <circle cx="84" cy="16" r="8" fill="url(#ashell)"/>
+      <rect x="13" y="58" width="31" height="39" rx="11" fill="url(#ashell)"/>
+      <rect x="124" y="58" width="31" height="39" rx="11" fill="url(#ashell)"/>
+      <path d="M84 30c44 0 57 12 57 46s-17 42-57 42-57-10-57-42 14-46 57-46Z" fill="url(#abody)"/>
+      <rect x="36" y="48" width="96" height="57" rx="25" fill="url(#avisor)"/>
+    </g>
+    <path d="M43 58q8-10 21-10h35" fill="none" stroke="#fff" opacity=".3" stroke-width="3"/>
+    <path d="M78 37h12" stroke="#7066f4" stroke-width="4"/>
+    <path d="M20 71v11m128-11v11" stroke="#fff" stroke-width="3" opacity=".75"/>
+    <rect x="71" y="124" width="26" height="25" rx="9" fill="url(#acolor)"/>
+    <text x="84" y="143" font-size="18" font-weight="800" font-family="Arial,sans-serif" text-anchor="middle" fill="white">A</text>
+    <g class="eye" fill="#a7eaff">
+      <rect x="56" y="65" width="10" height="18" rx="5"/><rect x="102" y="65" width="10" height="18" rx="5"/>
+    </g>
+    <path d="M77 86q7 7 14 0" stroke="#a7eaff" stroke-width="3.5" fill="none"/>
+    <g stroke="#adadff" stroke-width="3.5"><path d="M48 86h5m62 0h5" opacity=".9"/></g>
+    <path d="M130 16v12m-6-6h12M29 38v8m-4-4h8" stroke="#7066f4" stroke-width="3"/>
+    <circle cx="82" cy="14" r="2.5" fill="#fff" opacity=".8"/>
+    </g></svg><b>主張代理 A</b><small>A2A Client</small></button>
+        <button class="actor bot-b" id="actor-b" data-detail="server"><svg class="portrait" viewBox="0 0 168 170" aria-hidden="true"><defs><linearGradient id="bshell" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#83f6db"/><stop offset="1" stop-color="#089484"/></linearGradient><linearGradient id="bvisor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#123847"/><stop offset="1" stop-color="#121d3d"/></linearGradient><linearGradient id="bbody" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d5f7ef"/></linearGradient><linearGradient id="bcolor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#26c8ab"/><stop offset="1" stop-color="#089484"/></linearGradient></defs>
+      <g stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="84" cy="88" r="71" fill="#d5f7ef"/>
+    <ellipse cx="84" cy="155" rx="47" ry="7" fill="#089484" opacity=".15"/>
+    <g stroke="#134b59" stroke-width="2.7">
+      <path d="M71 121q-22 10-21-4l8-16 17 8m22 12q22 10 21-4l-8-16-17 8" fill="#26c8ab"/>
+      <path d="M58 117q-20 6-20 25 4 11 15 3l12-19m42-9q21 6 20 25-3 11-14 3l-10-18" fill="url(#bbody)"/>
+      <path d="M61 116c-11 5-6 31 7 36q17 5 32 0c15-5 17-31 8-36Z" fill="url(#bbody)"/>
+      <path d="M63 117q20 11 42 0" stroke="#089484" stroke-width="4.5" fill="none"/>
+      <path d="M84 43V19" stroke-width="4.6"/>
+      <circle cx="84" cy="16" r="8" fill="url(#bshell)"/>
+      <rect x="13" y="58" width="31" height="39" rx="11" fill="url(#bshell)"/>
+      <rect x="124" y="58" width="31" height="39" rx="11" fill="url(#bshell)"/>
+      <path d="M84 30c44 0 57 12 57 46s-17 42-57 42-57-10-57-42 14-46 57-46Z" fill="url(#bbody)"/>
+      <rect x="36" y="48" width="96" height="57" rx="25" fill="url(#bvisor)"/>
+    </g>
+    <path d="M43 58q8-10 21-10h35" fill="none" stroke="#fff" opacity=".3" stroke-width="3"/>
+    <path d="M78 37h12" stroke="#26c8ab" stroke-width="4"/>
+    <path d="M20 71v11m128-11v11" stroke="#fff" stroke-width="3" opacity=".75"/>
+    <rect x="71" y="124" width="26" height="25" rx="9" fill="url(#bcolor)"/>
+    <text x="84" y="143" font-size="18" font-weight="800" font-family="Arial,sans-serif" text-anchor="middle" fill="white">B</text>
+    <g class="eye" fill="#83ffdb">
+      <rect x="56" y="65" width="10" height="18" rx="5"/><rect x="102" y="65" width="10" height="18" rx="5"/>
+    </g>
+    <path d="M77 86q7 7 14 0" stroke="#83ffdb" stroke-width="3.5" fill="none"/>
+    <g stroke="#83f6db" stroke-width="3.5"><path d="M48 86h5m62 0h5" opacity=".9"/></g>
+    <path d="M130 16v12m-6-6h12M29 38v8m-4-4h8" stroke="#26c8ab" stroke-width="3"/>
+    <circle cx="82" cy="14" r="2.5" fill="#fff" opacity=".8"/>
+    
+        <path d="m126 129 14 16" stroke="#114859" stroke-width="13"/>
+        <path d="m126 129 14 16" stroke="#33c3b1" stroke-width="7"/>
+        <circle cx="117" cy="117" r="19" fill="#90e3ed" fill-opacity=".75" stroke="#174657" stroke-width="3"/>
+        <circle cx="117" cy="117" r="15" fill="none" stroke="#fff" stroke-width="2"/>
+        <path d="m110 117 5 5 9-11" stroke="#114859" stroke-width="3.5" fill="none"/></g></svg><b>查核代理 B</b><small>A2A Server</small></button>
+        <button class="actor db" id="actor-d" data-detail="tool"><svg class="portrait" viewBox="0 0 168 170" aria-hidden="true"><defs><linearGradient id="deepBlue" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#abcbff"/><stop offset="1" stop-color="#709deb"/></linearGradient><linearGradient id="dbtop" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f2f9ff"/><stop offset="1" stop-color="#c2deff"/></linearGradient></defs>
+      <g stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="84" cy="89" r="71" fill="#e1edff"/>
+    <ellipse cx="83" cy="150" rx="57" ry="9" fill="#3d5c9c" opacity=".15"/>
+    <g stroke="#274577" stroke-width="2.7">
+    <path d="M33 48v74c0 32 102 32 102 0V48" fill="url(#deepBlue)"/>
+    <path d="M33 68v29c0 32 102 32 102 0V68" fill="url(#deepBlue)"/>
+    <path d="M33 47v25c0 32 102 32 102 0V47" fill="url(#deepBlue)"/>
+    <ellipse cx="84" cy="47" rx="51" ry="23" fill="url(#dbtop)"/>
+    <ellipse cx="84" cy="47" rx="34" ry="12" stroke="#6e9cdd" stroke-width="2" fill="#a7caff"/>
+    </g>
+    <path d="M50 42q29-16 63-3" fill="none" stroke="white" stroke-width="3"/>
+    <path d="M46 71v6m0 19v6m0 19v6" stroke="#f4fbff" stroke-width="6"/>
+    <path d="M56 78v3m0 21v4m0 21v4" stroke="#cee5ff" stroke-width="4"/>
+    <g transform="rotate(8 120 113)" stroke="#2b4779" stroke-width="2.6">
+    <path d="M111 87h19l16 16v39q0 6-6 6h-32q-6 0-6-6V94q0-7 9-7" fill="white"/>
+    <path d="M130 87v10q0 6 6 6h10" fill="#ccddfc"/>
+    <path d="M112 112h23m-23 9h20m-20 9h14" stroke="#658dd1" stroke-width="3.5"/>
+    </g>
+    <path d="M27 22v12m-6-6h12m112 29v8m-4-4h8" stroke="#6392df" stroke-width="3.2"/>
+</g></svg><b>規章資料庫</b><small>Tool</small></button>
+        <button class="object talk" data-do="mycase" id="talk">我想抵免 6 學分</button>
+        <button class="object agentcard" data-detail="card"><i data-i="card"></i>Agent Card</button>
+        <button id="edge-0" class="wire-label submitline" data-do="mycase" aria-label="查看申請單" title="查看申請單"><i data-i="file"></i></button>
+        <button id="edge-1" class="wire-label purple" data-detail="a2a">A2A</button>
+        <button id="edge-2" class="wire-label sea" data-detail="mcp">MCP</button>
+        <button id="phaseChip" class="object phaseChip" data-do="stageData" hidden></button>
+        <button id="packet" aria-label="查看傳遞內容" title="查看傳遞內容" data-do="packet" hidden><i data-i="mail"></i></button>
+      </div>
+      <div id="caption" class="mapbottom"></div>
+    </section>
+    <aside id="action" tabindex="-1" class="panel action" aria-label="申請操作"></aside>
+    <section id="history" class="panel log" aria-label="互動紀錄"></section>
+  </section>
+  <section id="test" hidden aria-label="隨堂挑戰"></section>
+  <footer><span><i data-i="flask"></i>離線模擬 <b>·</b> 使用虛構資料與規章</span><div><a href="https://a2a-protocol.org/latest/specification/" target="_blank" rel="noopener noreferrer">A2A v1.0 規格<i data-i="external"></i></a><button data-do="guide">教學與下載</button></div></footer>
+</main>
+<dialog id="modal" aria-labelledby="modal-title"><div id="inside"></div></dialog>
+<div id="live" class="sr-only" aria-live="polite"></div>
+<div id="toast" role="status" hidden></div>
+<script id="a2a-lesson">
+'use strict';
+const portableShell="\u003c!doctype html>\n\u003chtml lang=\"zh-Hant-TW\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\u003cmeta name=\"theme-color\" content=\"#ffffff\">\n\u003cmeta name=\"description\" content=\"扮演學分抵免申請人，點開代理人、訊息與查核報告，從一件校園個案認識 Agent2Agent。\">\n\u003ctitle>A2A Lab｜學分抵免模擬\u003c/title>\n\u003clink rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%235b50e6'/%3E%3Cpath d='M7 22 15 8M25 10 17 24' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E\">\n\u003cstyle>\n*{box-sizing:border-box}\n:root{--ink:#1e2644;--mut:#606d87;--p:#5946d9;--light:#f0eeff;--line:#e1e5f0;--wave:#007d71;--mint:#e2f8f0;--sh:0 3px 12px #18276406,0 1px 2px #18276405;--rad:20px;font-family:Inter,-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"Noto Sans TC\",\"Microsoft JhengHei\",Arial,sans-serif;background:#f5f7fc;color:var(--ink);font-synthesis:weight}\nbody{margin:0;line-height:1.55}h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}button,a,input,select{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button{cursor:pointer;border:0;background:transparent;padding:0;display:inline-flex;gap:.5rem;align-items:center;justify-content:center;font-weight:600;transition:background .17s,color .17s,box-shadow .17s,transform .17s}button:disabled{cursor:default}button:hover:not(:disabled),a:hover{color:var(--p)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #796fff;outline-offset:3px}button:active:not(:disabled){transform:scale(.98)}a{display:inline-flex;align-items:center;gap:5px;color:var(--p);text-underline-offset:4px;text-decoration-thickness:1px}svg{display:block;flex-shrink:0}svg.ic{width:1.23em;height:1.23em}b,strong{font-weight:700}[hidden]{display:none!important}.sr-only,.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}.skip:focus{background:white;padding:10px}.wrap{max-width:1380px;width:92%;margin:auto}\n.top{background:#fff;border-bottom:1px solid var(--line)}.topin,.row,.pagehead,.brand,.tools,.title,.maphead,.legend,.clock,footer,footer>*,.captext,.tags,.steps,.loggroup,.logitem,.metr{display:flex;align-items:center}.topin,.pagehead,footer,.metr{justify-content:space-between}.topin{height:76px}.brand{gap:12px}.brand b{font:800 1.55rem/1.2 Arial,sans-serif;letter-spacing:-1px}.brand span{border-left:1px solid #d0d6e4;padding-left:17px;margin-left:5px;color:#57627d;font-weight:600;font-size:.975rem;letter-spacing:.04em}.tools{gap:10px}.tools button,.legend button{font-size:.94rem;color:#49546e}.quiet,.square{border-radius:10px;min-height:40px;padding:7px 12px}.quiet:hover,.square:hover,.legend button:hover{background:#f4f3ff}.count{color:var(--p);background:var(--light);border-radius:7px;font-size:.8125rem;font-weight:700;min-width:51px;padding:2px 6px;font-variant-numeric:tabular-nums}.square{width:40px;padding:0;color:var(--mut)}.square .ic{width:20px;height:20px}.divider{height:23px;border-left:1px solid var(--line);margin:0 3px}\n.pagehead{margin:29px 0 23px;gap:16px}.title{gap:16px}.title h1{letter-spacing:.01em;font-size:clamp(1.62rem,2.2vw,2.05rem);line-height:1.4}.clock{gap:6px;font-size:.9rem;font-weight:600;color:#596580;background:#e9eef8;padding:5px 11px;border-radius:22px}nav{display:flex;align-items:center;gap:4px;padding:5px;background:#e9edf6;border-radius:14px}nav button{height:39px;border-radius:10px;color:#62708a;font-weight:600;font-size:.965rem;padding:0 20px}nav button[aria-current]{color:var(--p);background:white;box-shadow:0 1px 5px #3d4a8024}nav button:not([aria-current]):hover{background:#f7f8ff}\n#board{display:grid;grid-template-columns:minmax(0,1fr) clamp(352px,29vw,405px);gap:22px}.panel{background:#fff;border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--sh);min-width:0}h2{display:flex;gap:9px;align-items:center;font-size:1.16rem;font-weight:700}h2>.ic{color:var(--p)}.map{display:flex;flex-direction:column;overflow:hidden;position:relative;isolation:isolate}.maphead{padding:13px 20px 13px 24px;gap:12px;border-bottom:1px solid var(--line)}.legend{margin-left:auto;gap:7px}.legend button{border-radius:8px;padding:6px 8px;font:600 .86rem Arial,sans-serif}.legend i{display:block;width:23px;border-top:2.5px solid #7863eb}.legend button+button i{border-top:2.5px dashed #1eac9a}\n#plot{position:relative;isolation:isolate;flex:1;container-type:inline-size;background-color:#fafbff;background-image:radial-gradient(#d9dff2 .95px,transparent 1.15px),radial-gradient(ellipse at 44% 40%,#f3f1ffb0,transparent 64%);background-size:18px 18px,100% 100%;min-height:347px;--pic:clamp(112px,17.4cqw,173px)}\n#wires{position:absolute;inset:0;overflow:visible;z-index:0;pointer-events:none}.actor,.object,.wire-label,#packet{position:absolute;z-index:2;transform:translate(-50%,-50%)!important}.actor{top:50%;flex-direction:column;font-size:1.04rem;gap:0;border-radius:16px;white-space:nowrap;line-height:1.5}.actor b{margin:7px 0 2px}.actor b span{font-size:.93em;margin-left:-3px}.actor small{color:var(--mut);font:500 .874rem/1.35 Arial,sans-serif}.user{left:13.3%}.bot-a{left:38%}.bot-b{left:62.4%}.db{left:86.7%}.portrait{width:var(--pic);height:auto;filter:drop-shadow(0 5px 4px #2535960a);transition:transform .22s,filter .2s}.actor .eye{transform-origin:center;animation:blink 7s infinite}.bot-b .eye{animation-delay:1.8s}@keyframes blink{0%,94%,98%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}.actor:hover .portrait,.actor:focus-visible .portrait,.actor.hit .portrait{transform:translateY(-4px) scale(1.055);filter:drop-shadow(0 7px 6px #4439c330)}.actor.hit b{color:var(--p)}\n.object,.wire-label{line-height:1.3;background:white;border:1px solid #d8dff0;border-radius:10px;box-shadow:0 2px 5px #2e40740c;white-space:nowrap;font-size:.895rem}.object{padding:8px 12px;top:14%;color:#394461}.object:hover,.wire-label:hover{box-shadow:0 1px 0 2px #beb5ff;border-color:transparent}.talk{left:13.3%;border-radius:13px}.talk:after{content:\"\";position:absolute;left:47%;bottom:-6px;width:10px;height:10px;background:#fff;transform:rotate(45deg);border-right:1px solid #d8dff0;border-bottom:1px solid #d8dff0}.agentcard{left:62.4%}.agentcard .ic{color:var(--p);width:20px;height:18px}.wire-label{font:700 .84rem/1.3 Arial;padding:5px 9px;border-radius:9px}.purple{color:#5742c7;background:#f0ecff;border-color:#cabffd}.sea,.sea:hover{color:#007668!important;background:#e2f8f3;border-color:#92daca}.submitline{padding:6px;color:#62718b}.submitline .ic{width:18px;height:18px}#packet{z-index:5;padding:7px;border-radius:12px;background:var(--p);color:white;box-shadow:0 0 0 5px #998aff45,0 5px 14px #332aba46;cursor:zoom-in}#packet .ic{width:23px;height:23px}#packet.mcp{background:var(--wave);box-shadow:0 0 0 5px #5acce154}#packet:hover{color:white}\n.mapbottom{min-height:66px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 21px;color:#556280;font-size:.944rem}.captext{gap:10px}.captext .ic{color:var(--p);width:20px;height:20px}.mapbottom .ctrl{display:flex;gap:5px;flex-shrink:0}.ctrl button{min-height:34px;border-radius:9px;padding:6px 10px;font-size:.89rem;color:var(--p);background:var(--light)}.ctrl button:hover{background:#e2dcff}.map.focused{position:fixed;z-index:50;inset:12px;box-shadow:0 0 0 99px #192146a1}.focused #plot{--pic:clamp(130px,18cqw,216px)}.focused .actor{font-size:1.2rem}\n.action{padding:25px 26px;display:flex;flex-direction:column;gap:15px}.steps{gap:6px}.steps i{display:block;flex:1;height:5px;border-radius:5px;background:#e8eaf4}.steps i.done{background:#6553e7}.stepno{display:flex;align-items:center;justify-content:space-between;color:var(--p);font-size:.9rem;font-weight:700;margin-bottom:11px}.stepno>span{color:#687289;font-weight:500}.action h2,.quiz h2{font-size:1.44rem;line-height:1.45}.action p,.modaltext{color:#56627c}.action h2+p{margin-top:6px}.ticket{background:#f8f9fd;border:1px solid #e7eaf4;border-radius:14px;padding:15px 17px;display:grid;gap:10px;font-size:.96rem}.ticket>div,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px}.ticket span,.pair span{color:#606c85}.ticket b{text-align:right;overflow-wrap:anywhere}.ticket .sum{border-top:1px dashed #ced5e9;padding-top:10px;margin-top:1px}.big{font:700 1.5rem/1.24 Arial;vertical-align:-1px}.pending{color:#926310;background:#fff1cf;font-size:.84rem;padding:3px 8px;border-radius:6px}.purple-text{color:var(--p)}.green-text{color:var(--wave)}.action .push{margin-top:auto;display:grid;gap:9px}.primary,.secondary,.soft{border-radius:12px;min-height:49px;padding:10px 18px;font-size:1rem;gap:9px}.primary{color:white;background:#5946dc;box-shadow:0 3px 6px #5341b61c}.primary:not(:disabled):hover{color:white;background:#4935c7;box-shadow:0 4px 10px #5041bc33}.primary:disabled{opacity:.55}.secondary{background:white;border:1px solid #d9dff0}.secondary:hover,.soft:hover{background:#f6f5ff}.soft{color:var(--p);background:#eeeaff}.link{color:var(--p);font-size:.93rem}.link:hover{text-decoration:underline;text-underline-offset:4px}.tip,.note{padding:14px 16px;background:#f1efff;border-radius:13px;font-size:.95rem;color:#423c75}.tip{display:flex;gap:9px;align-items:flex-start}.tip svg{margin-top:2px}.donebox{background:#e7f9f3;color:#116759}.status{font:600 .83rem/1.4 ui-monospace,Consolas,monospace;padding:4px 8px;border-radius:6px;display:inline-flex;align-items:center;gap:6px;width:fit-content;background:#ecefff;color:#4745af}.status.wait{background:#fff1d5;color:#8f5100}.status.finished{background:#def7ec;color:#0e7259}\n.log{grid-column:1/-1;overflow:hidden}.loghead{padding:18px 24px;justify-content:space-between;gap:15px}.loghead h2 span{font-size:.85rem;color:var(--mut);background:#f0f3fa;border-radius:7px;padding:1px 8px;line-height:1.6}.loghead button{font-size:.9rem;color:var(--p);min-height:30px}.logitem{display:grid;grid-template-columns:35px minmax(148px,18%) minmax(0,1fr) 125px minmax(60px,9%);width:100%;padding:16px 24px;border-top:1px solid #e9ecf5;gap:16px;font-size:.963rem;text-align:left;font-weight:500}.logitem:hover{background:#f8f8ff}.logitem .kind{color:#52617e;font:600 .834rem/1.4 Arial,sans-serif}.logitem .target{font-weight:600;color:#495573;display:flex;gap:7px;align-items:center}.target .ic{width:16px}.logitem .info{color:#69728a;font-size:.9rem;display:flex;gap:5px;justify-content:flex-end;align-items:center}.logitem .iconbg{background:#f0edff;color:#594cc9;border-radius:10px;width:34px;height:34px;display:grid;place-items:center}.iconbg.input{background:#fff0d8;color:#986017}.iconbg.mcp{background:#dcf7f2;color:var(--wave)}.metanote{color:var(--mut);font-size:.86rem}.row.tight{gap:8px}.row.wraprow{gap:8px;flex-wrap:wrap}.logitem.selected{background:#f7f6ff}\nfooter{margin:24px 0 30px;color:#727e95;font-size:.875rem;gap:10px;flex-wrap:wrap}footer>*{gap:7px}footer a,footer button{color:inherit;text-decoration:none;font-weight:500}footer a{margin-right:14px}footer .ic{width:16px;height:16px}footer b{margin:0 2px}\n\nbody:has(dialog[open]),body.focus-mode{overflow:hidden}\ndialog{margin:auto;border:0;border-radius:22px;max-width:calc(100% - 24px);width:590px;color:var(--ink);padding:0;max-height:90vh;max-height:90dvh;box-shadow:0 20px 100px #16215242;overscroll-behavior:contain}dialog::backdrop{background:#18204466;backdrop-filter:blur(3px)}.modhead,.modfoot{position:sticky;background:white;padding:16px 26px;display:flex;align-items:center;justify-content:space-between;z-index:3}.modhead{top:0;border-bottom:1px solid var(--line)}.modhead h2{font-size:1.3rem}.modfoot{bottom:0;border-top:1px solid var(--line);gap:9px;justify-content:flex-end}.modfoot button{min-height:42px;font-size:.94rem}.modbody{padding:24px 27px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}.modbody h3{color:var(--p);font-size:1.18rem;line-height:1.45}.modbody h4{font-size:1.02rem}.modbody p{line-height:1.72;color:#4c5974}.modbody h3+p,.modbody h4+p{margin-top:7px}.def{display:flex;align-items:center;gap:20px}.def .portrait{width:100px;flex-shrink:0}.modbody progress{width:100%;height:9px;accent-color:var(--p)}details{background:#f5f6fb;border-radius:12px}summary{list-style:none;border-radius:12px;display:flex;align-items:center;gap:8px;color:var(--p);font-size:.95rem;font-weight:650;padding:13px 14px;cursor:pointer}summary::-webkit-details-marker{display:none}summary:after{content:\"＋\";margin-left:auto}details[open] summary:after{content:\"－\"}pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;background:#202843;color:#edecff;padding:18px;font: .89rem/1.7 Consolas,monospace;border-radius:11px}.tags,.readings{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.tag{font-size:.9rem;color:#5143bf;background:var(--light);padding:7px 12px;border-radius:9px}.tag:hover{background:#e4dfff}.gloss{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.gloss button{font-size:.94rem;justify-content:space-between;text-align:left;padding:11px 13px;border:1px solid var(--line);border-radius:11px}.gloss small{display:block;font-size:.88rem;font-weight:500;color:var(--mut)}.gloss .ic{color:#71819d}.gloss .yes .ic{color:var(--wave)}.gloss button:hover{border-color:#b8afff}.guide>div{display:grid;grid-template-columns:75px 1fr;gap:13px;border-bottom:1px solid var(--line);padding:12px 0}.guide>div>b{color:var(--p);font-size:.915rem}.guide>div p{margin-top:3px;font-size:.96rem}.offline{display:flex;justify-content:center;text-decoration:none;font-weight:600;align-items:center}.readings{gap:8px 20px;font-size:.94rem}\n.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.choices button{padding:10px 0;border-radius:9px;border:1px solid #dce0ed;font-size:.925rem}.choices button[aria-pressed=true]{background:#efedff;border-color:var(--p);color:var(--p)}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}td,th{font-size:.94rem;padding:11px 24px;border-top:1px solid var(--line)}th{background:#fafbfe;color:#58647f;font-weight:600}.tablewrap{overflow-x:auto}tr.active{background:#f5f4ff;color:var(--p);font-weight:700}td button{min-width:90px;justify-content:flex-start;min-height:32px;color:var(--p)}.footnote{color:var(--mut);font-size:.91rem;border-top:1px solid var(--line);padding:17px 24px}\n.quiz{margin:30px auto 42px;max-width:830px;padding:clamp(22px,4%,45px)}.quiz h2{margin:32px 0 24px}.options{display:grid;gap:13px;margin-bottom:24px}.options button{text-align:left;justify-content:flex-start;padding:16px 17px;border-radius:15px;border:1px solid #dfe2ec;gap:16px;min-height:68px;font-weight:500}.options button b{width:32px;height:32px;color:#5546c9;background:var(--light);border-radius:9px;display:grid;place-items:center;flex-shrink:0}.options button:not(:disabled):hover{border-color:#897cea;background:#f7f6ff}.options button.correct{background:#eafaf6;border-color:#6ac7b5;color:#126355}.options button.wrong{background:#fff5f2;border-color:#fcad98;color:#953818}.options .ic{margin-left:auto}.feedback{background:#f5f6fc;padding:16px 18px;border-radius:14px;margin-bottom:20px}.feedback p{margin-top:4px}.feedback b{color:var(--p)}.feedback.donebox b{color:var(--wave)}.end{display:flex;align-items:center;flex-direction:column;gap:14px}.end h2{margin:0}.seal{background:var(--mint);border-radius:50%;color:var(--wave);padding:14px;font-size:1.8rem}.review{margin:7px 0}.review button{display:grid;grid-template-columns:76px minmax(0,1fr) 24px;width:100%;text-align:left;align-items:start;padding:16px 3px;border-top:1px solid var(--line);gap:16px}.review button small{display:block;font-weight:400;font-size:.92rem;color:var(--mut);margin-top:5px}.ok,.miss{font-size:.87rem;background:var(--mint);color:#006950;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;padding:4px}.miss{background:#fff1d8;color:#805313}\n@media(min-width:1330px){#plot{min-height:390px}.action{gap:18px;padding:27px 30px}.ticket{gap:12px}.object{top:13%}}\n@media(max-width:1170px){.wrap{width:94%}#board{grid-template-columns:minmax(0,1fr) 335px;gap:16px}.action{padding:22px 21px;gap:13px}.object{font-size:.845rem;padding:8px 10px}.actor{font-size:.95rem}.mapbottom{padding:11px 16px}.actor small{font-size:.822rem}.action h2{font-size:1.34rem}.logitem{grid-template-columns:32px 155px minmax(0,1fr) 105px 68px;gap:11px}#plot{--pic:clamp(94px,16.5cqw,144px)}.maphead{padding:10px 15px 10px 19px}.wire-label{font-size:.79rem;padding:5px 7px}}\n@media(max-width:1000px){.topin{height:66px}.pagehead{margin:21px 0 17px}.brand span{display:none}#board{grid-template-columns:1fr}.action{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:14px 22px;padding:21px 24px}.action>div:first-child{grid-column:1/-1}.action .push{grid-column:1/-1;grid-template-columns:1fr}.action .push button{width:100%}.action .choices{align-self:center}.action .ticket{grid-row:auto /span 2}.action>p{align-self:center}#plot{min-height:325px;--pic:clamp(100px,16cqw,143px)}.object{top:12%}.action>button{align-self:end}.mapbottom{min-height:56px}.logitem{grid-template-columns:32px 140px 1fr 58px}.logitem .kind{display:none}.top .quiet{padding:6px 8px}nav button{padding:0 14px}.legend button{min-height:36px}.maphead{padding:8px 16px}.stepno{margin-bottom:8px}.loghead{padding:14px 20px}.title{gap:12px}}\n@media(max-width:780px){.pagehead{flex-wrap:wrap;gap:15px}.pagehead nav{width:100%}.pagehead nav button{flex:1;padding:0 5px;font-size:.94rem}.brand b{font-size:1.35rem}.brand{gap:7px}.brand>svg{width:34px;height:34px}.tools{gap:4px}.tools button{font-size:.875rem}.title h1{font-size:1.58rem}.wrap{width:94%}.action{gap:14px;padding:20px}.mapbottom{font-size:.9rem;flex-wrap:wrap;gap:7px}.logitem{grid-template-columns:35px 1fr 60px;gap:5px 13px;padding:14px 18px}.logitem .target{grid-column:2;grid-row:1}.logitem .info{grid-column:3;grid-row:1}.logitem .iconbg{grid-row:1/3}.logitem span:nth-child(3){grid-column:2/-1;grid-row:2}.actor small{font-size:.805rem}td,th{padding:11px 14px}.tools .divider{display:none}.clock{font-size:.86rem}footer{font-size:.82rem}}\n@media(max-width:640px){.topin{height:62px}.brand b{font-size:1.17rem}.brand svg{width:31px}.tools .count{display:none}.tools .ic{width:19px;height:19px}.tools .quiet{font-size:.83rem;padding:6px 4px;gap:4px}.tools .square{width:34px}.action{display:flex;gap:13px;padding:19px}.action>button{align-self:stretch}.title h1{font-size:1.45rem}.pagehead{margin:16px 0 14px;gap:12px}.pagehead nav{gap:2px;padding:4px}.pagehead nav button{font-size:.875rem;gap:5px;height:38px}.maphead h2,.loghead h2{font-size:1.05rem;gap:6px}.maphead{padding:7px 9px 7px 14px;gap:4px}.legend{gap:0}.legend i{width:15px}.legend button{font-size:.78rem;padding:6px;gap:4px}.maphead .square{min-height:36px;width:34px}.mapbottom{padding:13px;gap:9px}.mapbottom .ctrl:not(:empty){margin-left:auto}.mapbottom .ctrl button{min-height:40px}#board{gap:14px}.clock{padding:4px 10px}.loghead{gap:4px;padding:13px 14px}.loghead button{font-size:.84rem}.logitem{font-size:.93rem}.logitem .info{font-size:.85rem}.modhead,.modfoot{padding:12px 17px}.modbody{padding:20px 17px}.modbody h3{font-size:1.1rem}.def .portrait{width:78px}.def{gap:12px}.gloss{grid-template-columns:1fr}.modhead h2{font-size:1.13rem}.guide>div{grid-template-columns:63px 1fr;gap:10px}.guide>div>b{font-size:.845rem}.quiz{margin-top:12px;padding:18px}.quiz h2{font-size:1.19rem;margin:22px 0}.review button{grid-template-columns:66px 1fr;gap:10px;font-size:.93rem}.review button>.ic{display:none}.review button small{font-size:.875rem}.review .miss{font-size:.8rem}.quiz .metr{gap:9px}.quiz .primary,.quiz .secondary{padding:10px 13px}.options button{padding:13px;gap:11px}.summary{font-size:.92rem}.footer{padding-inline:7px}}\n@container (max-width:599px){\n .map #plot .actor{gap:0;font-size:.94rem;--pic:clamp(87px,25cqw,107px)}\n .actor.user,.actor.db{left:24%}.actor.bot-a,.actor.bot-b{left:76%}\n .actor.user,.actor.bot-a{top:28%}.actor.bot-b,.actor.db{top:79%}\n .talk{top:6.8%;left:24%;font-size:.825rem;padding:7px 9px}.agentcard{top:51%;left:24%;font-size:.825rem;padding:7px 9px}\n .map #plot .actor b{margin-top:1px}.actor small{font-size:.805rem}\n .object:before,.wire-label:before{content:\"\";position:absolute;inset:-6px}\n}\n@media(max-width:640px){#plot{min-height:450px}.map.focused{inset:5px}.map.focused #plot{min-height:410px}.map.focused{overflow:auto}}\n@media(max-width:370px){.brand>svg{width:27px}.brand b{font-size:1.07rem}.tools .quiet{font-size:.795rem}.tools .quiet .ic{display:none}.maphead h2 svg,.pagehead nav button svg{display:none}.modfoot button{padding:9px 13px}.clock{font-size:.8rem}}\n@media(max-height:620px){.map.focused{overflow:auto}}\n@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}\n\n.phaseChip{top:89%;left:62.4%;color:var(--wave);background:#e9fcf6;border-color:#a1e2d3}.phaseChip.open{color:var(--p);background:#f1eeff;border-color:#d0caf9}.phaseChip.hold{color:#855118;background:#fff7e7;border-color:#eccf9f}\n@media(max-width:1000px){.phaseChip{top:91%;font-size:.84rem}}\n@container (max-width:599px){.phaseChip{left:76%;top:6.8%;font-size:.79rem;gap:4px;padding:7px}.agentcard{left:24%;top:51%}}\n@container (max-width:332px){.object{font-size:.77rem;padding:6px 8px}.phaseChip .ic{display:none}}\n@media(min-width:641px) and (max-width:670px){#plot{min-height:338px}}\n@media(min-width:1001px) and (max-width:1100px){.object{top:17%}.phaseChip{top:84%}}\n@media(max-width:1000px) and (min-width:641px){.action .push{grid-row:auto}.action .ticket{grid-row:auto/span 2}}\n\n/* Three pause points share the same action panel as the simulation. */\n.action{scroll-margin-top:12px}.action:focus{outline:none}.action.at-exercise{gap:15px;display:flex;align-items:stretch}.poe-header .stepno{margin-bottom:12px}\n.poe-track{display:flex;list-style:none;gap:6px;padding:0;background:#f3f5fb;border-radius:12px;padding:4px}\n.poe-track li{flex:1;display:flex;gap:6px;align-items:center;justify-content:center;color:#67728b;font-weight:600;font-size:.91rem;border-radius:9px;min-height:35px;padding:4px 0}.poe-track li[aria-current]{background:#fff;color:var(--p);box-shadow:0 1px 4px #30396722}.poe-track li.past{color:var(--wave)}\n.poe-choices{padding:0;margin:0;display:grid;gap:9px;min-width:0;border:0}.poe-option{border-radius:12px;border:1px solid #dbe0ef;display:flex;gap:11px;align-items:center;font-weight:500;cursor:pointer;padding:10px 13px;min-height:47px;background:#fff;color:#313b59}.poe-option:hover{background:#f8f7ff;border-color:#bbb4f1}.poe-option:has(:checked){background:#f4f1ff;border-color:var(--p);box-shadow:inset 0 0 0 1px var(--p);color:#4433b2}.poe-option input,.oral input{margin:0;accent-color:var(--p);width:18px;height:18px;flex-shrink:0;cursor:pointer}\n.at-exercise h2{font-size:1.33rem}.facts{background:#f7f9fc;border-radius:13px;padding:14px 15px;display:grid;gap:10px;font-size:.9375rem}.facts>div{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 8px}.facts>div span{color:#53607b}.facts b{color:#166859}.facts button{justify-self:start;padding-top:10px;border-top:1px solid var(--line);width:100%;justify-content:start}\n.writing label{font-size:.94rem;font-weight:600;color:var(--ink)}.writing textarea{padding:10px 13px;margin:7px 0 0;resize:vertical;width:100%;min-height:110px;max-height:220px;border-radius:13px;border:1px solid #cbd3e5;display:block;font:inherit;line-height:1.6;color:var(--ink)}.writing textarea:focus{border-color:var(--p);outline:3px solid #f0edff}.writing textarea:disabled{color:#697994;background:#f4f6fa}.writing textarea::placeholder{color:#717891}.writing .metanote{text-align:right;margin:4px 2px 0;font-variant-numeric:tabular-nums}\n.oral{font-size:.93rem;color:#465270;display:flex;align-items:center;gap:10px;cursor:pointer;padding:6px 0}.note-actions{justify-content:space-between;gap:8px;flex-wrap:wrap}.note-actions .tag{font-size:.88rem}.entry,.ev{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:17px}.entry h4{font-size:.92rem;margin-top:4px}.entry h4+p{margin-top:0}.preserve{white-space:pre-wrap;overflow-wrap:anywhere}.ev .metanote{color:var(--p)}.log-tools{display:flex;align-items:center;gap:22px}.highlight{box-shadow:0 0 0 4px #dad4ff;border-color:#9085ea}.map .ctrl{flex-wrap:wrap}#action>.link{align-self:flex-start;justify-content:flex-start}\n@media(max-width:1000px){.action.at-exercise{display:flex;gap:14px}.at-exercise .poe-choices{grid-template-columns:1fr}.writing textarea{min-height:90px}.log-tools{gap:13px}.at-exercise .push{display:flex;flex-direction:column}}\n@media(max-width:640px){.loghead{flex-wrap:wrap;gap:6px 12px}.log-tools{gap:12px}.loghead button{font-size:.86rem;min-height:37px;gap:5px}.log-tools button .ic{display:none}.poe-option{font-size:.97rem;min-height:47px}.at-exercise h2{font-size:1.24rem}.poe-track li{gap:4px}.stepno{font-size:.89rem}.captext{font-size:.9rem}.mapbottom .ctrl button{min-height:42px}}\n@media(max-width:410px){.loghead button{font-size:.825rem}.loghead .ic{display:none}.log-tools{gap:10px}.poe-option{padding:10px 11px}.note-actions{gap:12px}.stepno{font-size:.865rem}}\n@media(max-width:360px){.log-tools{justify-content:space-between;width:100%}.stepno{flex-wrap:wrap}.poe-track li .ic{display:none}.note-actions .link{font-size:.875rem}}\n\n\n@media(min-width:1001px){.map:not(.focused) [data-do=\"locate\"]{display:none}}\n\n/* The two answers stay aligned at all stages and in the review. */\n.prediction{--tone:#086451;--tint:#e7f8f1;--edge:#bde6da;display:grid;gap:10px;min-width:0}\n.prediction.missed{--tone:#a53428;--tint:#fff1ed;--edge:#f4c9bd}\n.verdict{color:var(--tone);display:flex;align-items:center;gap:9px;line-height:1.3}\n.verdict strong{font-size:1.22rem;font-weight:750}\n.verdict>span{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--tone);color:white}\n.verdict .ic{width:17px;height:17px;stroke-width:3}\n.answer-pair{display:grid;gap:5px}\n.answer-line{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 12px;border-radius:10px;line-height:1.5;color:#095d4c;background:#e7f8f1;border:1px solid #bde6da}\n.answer-line dt{display:flex;align-items:center;gap:5px;font-size:.875rem;font-weight:650;white-space:nowrap}\n.answer-line .ic{height:16px;width:16px;stroke-width:2.6}\n.answer-line dd{font-weight:650;overflow-wrap:anywhere;font-size:1rem}\n.missed .my-answer{background:var(--tint);color:var(--tone);border-color:var(--edge)}\n.aligned .my-answer{background:#f3f5fb;border-color:#e1e6f1;color:#394766}\n.prediction .diagnosis{line-height:1.6;color:#394663;font-size:1rem;margin:0;overflow-wrap:anywhere}\n.diagnosis>b{color:var(--tone);margin-right:.31em;font-weight:700}\n#action.at-exercise:has(.prediction){gap:13px}\n.at-exercise:has(.prediction) h2{font-size:1.14rem}\n.at-exercise:has(.prediction) h2+p{margin-top:3px}\n.at-exercise .facts{gap:6px;padding:11px 14px}\n.at-exercise .facts button{padding-top:9px;margin-top:3px}\n.correction h3,.own-reason h3{font-size:1.05rem}\n.correction h3{color:#4934b6}\n.correction p,.own-reason p{font-size:1rem;line-height:1.62;margin-top:4px;color:#43516d;overflow-wrap:anywhere}\n.own-reason{padding-top:11px;border-top:1px solid var(--line)}\n.own-reason p{max-height:9.6em;overflow:auto}\n.entry,.ev{grid-template-columns:minmax(0,1fr)}\n.entry .prediction{margin:5px 0 6px}\n.entry .verdict strong{font-size:1.06rem}\n.entry .verdict>span{width:22px;height:22px}\n.entry .verdict .ic{width:15px;height:15px}\n.reflection>div{padding:0 15px 15px}\n.reflection h4{font-size:.94rem;margin:12px 0 0}\n.reflection h4:first-child{margin-top:0}\n.reflection h4+p{margin-top:3px}\n@media(max-width:1170px){.answer-line{gap:9px;padding:9px 10px}}\n@media(max-width:640px){.verdict strong{font-size:1.15rem}.poe-track li{font-size:.915rem}.prediction{gap:9px}}\n@media(max-width:370px){.answer-line{gap:7px;padding:9px 8px}.answer-line dt{gap:3px}.answer-line .ic{width:14px;height:14px}}\n\n\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003ca class=\"skip\" href=\"#main\">跳至模擬內容\u003c/a>\n\u003cheader class=\"top\">\u003cdiv class=\"wrap topin\">\n  \u003cdiv class=\"brand\">\u003csvg viewBox=\"0 0 44 44\" width=\"42\" height=\"42\" aria-hidden=\"true\">\u003crect width=\"44\" height=\"44\" rx=\"13\" fill=\"#5849dc\"/>\u003cpath d=\"m9.5 27 8.3-14.5 8.4 17L35 15\" stroke=\"white\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/>\u003ccircle cx=\"10\" cy=\"27\" r=\"4.3\" fill=\"white\"/>\u003ccircle cx=\"18\" cy=\"13\" r=\"4.2\" fill=\"#c0b7ff\"/>\u003ccircle cx=\"26\" cy=\"29\" r=\"4\" fill=\"white\"/>\u003ccircle cx=\"34\" cy=\"16\" r=\"4\" fill=\"#69edcc\"/>\u003c/svg>\u003cb>A2A Lab\u003c/b>\u003cspan>代理人協作實驗室\u003c/span>\u003c/div>\n  \u003cdiv class=\"tools\">\n    \u003cbutton class=\"quiet\" data-do=\"glossary\" aria-label=\"名詞圖鑑\">\u003ci data-i=\"book\">\u003c/i>\u003cspan>名詞圖鑑\u003c/span>\u003cspan class=\"count\" id=\"count\">0 / 20\u003c/span>\u003c/button>\n    \u003cbutton class=\"quiet\" data-do=\"guide\">\u003ci data-i=\"teacher\">\u003c/i>\u003cspan>教學指南\u003c/span>\u003c/button>\n    \u003cspan class=\"divider\">\u003c/span>\u003cbutton class=\"square\" data-do=\"restart\" title=\"重新開始\" aria-label=\"重新開始\">\u003ci data-i=\"reset\">\u003c/i>\u003c/button>\n  \u003c/div>\n\u003c/div>\u003c/header>\n\u003cmain id=\"main\" class=\"wrap\">\n  \u003cdiv class=\"pagehead\">\n    \u003cdiv class=\"title\">\u003ch1>學分抵免模擬\u003c/h1>\u003cspan class=\"clock\">\u003ci data-i=\"clock\">\u003c/i>30 分鐘\u003c/span>\u003c/div>\n    \u003cnav id=\"modes\" aria-label=\"學習活動\">\n      \u003cbutton data-nav=\"lab\" aria-current=\"page\">\u003ci data-i=\"flow\">\u003c/i>協作模擬\u003c/button>\n      \u003cbutton data-nav=\"compare\">\u003ci data-i=\"compare\">\u003c/i>情境比較\u003c/button>\n      \u003cbutton data-nav=\"quiz\">\u003ci data-i=\"quiz\">\u003c/i>隨堂挑戰\u003c/button>\n    \u003c/nav>\n  \u003c/div>\n  \u003csection id=\"board\" aria-label=\"學分抵免實驗\">\n    \u003csection class=\"panel map\" id=\"map\">\n      \u003cdiv class=\"row maphead\">\u003ch2>\u003ci data-i=\"map\">\u003c/i>協作地圖\u003c/h2>\n        \u003cdiv class=\"legend\">\u003cbutton data-detail=\"a2a\">\u003ci>\u003c/i>A2A\u003c/button>\u003cbutton data-detail=\"mcp\">\u003ci>\u003c/i>MCP\u003c/button>\u003c/div>\n        \u003cbutton class=\"square\" title=\"放大地圖\" aria-label=\"放大地圖\" data-do=\"expand\">\u003ci data-i=\"expand\">\u003c/i>\u003c/button>\n      \u003c/div>\n      \u003cdiv id=\"plot\">\n        \u003csvg id=\"wires\" aria-hidden=\"true\" width=\"100%\" height=\"100%\">\u003c/svg>\n        \u003cbutton class=\"actor user\" id=\"actor-u\" data-detail=\"user\">\u003csvg class=\"portrait\" viewBox=\"0 0 168 170\" aria-hidden=\"true\">\u003cdefs>\u003clinearGradient id=\"skin\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\u003cstop stop-color=\"#ffdeaa\"/>\u003cstop offset=\"1\" stop-color=\"#ffbb88\"/>\u003c/linearGradient>\u003clinearGradient id=\"coat\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\u003cstop stop-color=\"#ffe77b\"/>\u003cstop offset=\"1\" stop-color=\"#ffad22\"/>\u003c/linearGradient>\u003clinearGradient id=\"cap\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\u003cstop stop-color=\"#6e74a4\"/>\u003cstop offset=\"1\" stop-color=\"#333353\"/>\u003c/linearGradient>\u003c/defs>\n      \u003cg stroke-linejoin=\"round\" stroke-linecap=\"round\">\n   \u003ccircle cx=\"84\" cy=\"90\" r=\"71\" fill=\"#ffedce\"/>\n   \u003ccircle cx=\"84\" cy=\"90\" r=\"64\" fill=\"#ffe4ad\"/>\n   \u003cellipse cx=\"84\" cy=\"155\" rx=\"49\" ry=\"7\" fill=\"#7c6124\" opacity=\".14\"/>\n   \u003cg stroke=\"#30304a\" stroke-width=\"2.7\">\n   \u003cpath d=\"M43 141q-3-28 10-30l43-1q25 0 23 29l-5 10-62 1z\" fill=\"#4a548c\"/>\n   \u003cpath d=\"M43 151q0-20 14-28-11-15 5-18h47q14 4 3 18 14 7 14 28c-16 12-68 12-83 0Z\" fill=\"url(#coat)\"/>\n   \u003cpath d=\"M59 124q5 1 24 16 18-15 27-16M60 144l-1 11m50-11 1 11\" fill=\"none\"/>\n   \u003cpath d=\"M75 135v12m18-12v12\" stroke=\"#fff5dc\" stroke-width=\"3.6\"/>\n   \u003cpath d=\"M73 109v11q2 8 12 11 9-4 10-11v-12\" fill=\"#efa773\"/>\n   \u003cpath d=\"M43 83q-11-7-6-21l10-19 64-8q29 7 15 52Z\" fill=\"#2a2c42\"/>\n   \u003cpath d=\"M48 78c-14-9-19 17 2 18 5 34 72 35 74-2 17 2 20-23 1-18v-8q-3-23-38-23-37-1-39 33Z\" fill=\"url(#skin)\"/>\n   \u003cpath d=\"M45 81C32 53 51 31 87 33c31 0 52 15 38 49-3 0-7-10-8-18l-10-7q-3 12-20 13l4-10Q79 72 60 71l4-9q-9 9-11 21Z\" fill=\"#353548\"/>\n   \u003cpath d=\"M47 52l1-18h73l1 18q-34-13-75 0\" fill=\"#373758\"/>\n   \u003cpath d=\"m19 30 64-21 65 21-65 19Z\" fill=\"url(#cap)\"/>\n   \u003cpath d=\"M35 36v20\" fill=\"none\" stroke=\"#ed9d26\" stroke-width=\"3\"/>\n   \u003cpath d=\"M31 68q-1-17 4-17t4 17Z\" fill=\"#ffbd34\" stroke-width=\"2\"/>\n   \u003c/g>\n   \u003cg fill=\"#ee8662\" opacity=\".48\">\u003cellipse cx=\"61\" cy=\"97\" rx=\"7\" ry=\"4\"/>\u003cellipse cx=\"111\" cy=\"97\" rx=\"7\" ry=\"4\"/>\u003c/g>\n   \u003cg fill=\"#29273c\">\u003cellipse cx=\"68\" cy=\"87\" rx=\"3.6\" ry=\"5.5\"/>\u003cellipse cx=\"104\" cy=\"87\" rx=\"3.6\" ry=\"5.5\"/>\u003c/g>\n   \u003cpath d=\"M79 99q7 7 14 0\" stroke=\"#733d38\" stroke-width=\"2.9\" fill=\"none\"/>\n   \u003cpath d=\"M47 27 84 16\" stroke=\"#a4a6d6\" stroke-width=\"2.5\"/>\n   \u003cpath d=\"M138 103v14m-7-7h14M28 93v8m-4-4h8\" stroke=\"#eb9e24\" stroke-width=\"3\"/>\n\u003c/g>\u003c/svg>\u003cb>申請人\u003cspan>（你）\u003c/span>\u003c/b>\u003csmall>User\u003c/small>\u003c/button>\n        \u003cbutton class=\"actor bot-a\" id=\"actor-a\" data-detail=\"client\">\u003csvg class=\"portrait\" viewBox=\"0 0 168 170\" aria-hidden=\"true\">\u003cdefs>\u003clinearGradient id=\"ashell\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\u003cstop stop-color=\"#adadff\"/>\u003cstop offset=\"1\" stop-color=\"#4d43cb\"/>\u003c/linearGradient>\u003clinearGradient id=\"avisor\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\u003cstop stop-color=\"#272758\"/>\u003cstop offset=\"1\" stop-color=\"#121d3d\"/>\u003c/linearGradient>\u003clinearGradient id=\"abody\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\u003cstop stop-color=\"#fff\"/>\u003cstop offset=\"1\" stop-color=\"#e5e2ff\"/>\u003c/linearGradient>\u003clinearGradient id=\"acolor\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\u003cstop stop-color=\"#7066f4\"/>\u003cstop offset=\"1\" stop-color=\"#4d43cb\"/>\u003c/linearGradient>\u003c/defs>\n      \u003cg stroke-linejoin=\"round\" stroke-linecap=\"round\">\n    \u003ccircle cx=\"84\" cy=\"88\" r=\"71\" fill=\"#e5e2ff\"/>\n    \u003cellipse cx=\"84\" cy=\"155\" rx=\"47\" ry=\"7\" fill=\"#4d43cb\" opacity=\".15\"/>\n    \u003cg stroke=\"#303066\" stroke-width=\"2.7\">\n      \u003cpath d=\"M71 121q-22 10-21-4l8-16 17 8m22 12q22 10 21-4l-8-16-17 8\" fill=\"#7066f4\"/>\n      \u003cpath d=\"M58 117q-20 6-20 25 4 11 15 3l12-19m42-9q21 6 20 25-3 11-14 3l-10-18\" fill=\"url(#abody)\"/>\n      \u003cpath d=\"M61 116c-11 5-6 31 7 36q17 5 32 0c15-5 17-31 8-36Z\" fill=\"url(#abody)\"/>\n      \u003cpath d=\"M63 117q20 11 42 0\" stroke=\"#4d43cb\" stroke-width=\"4.5\" fill=\"none\"/>\n      \u003cpath d=\"M84 43V19\" stroke-width=\"4.6\"/>\n      \u003ccircle cx=\"84\" cy=\"16\" r=\"8\" fill=\"url(#ashell)\"/>\n      \u003crect x=\"13\" y=\"58\" width=\"31\" height=\"39\" rx=\"11\" fill=\"url(#ashell)\"/>\n      \u003crect x=\"124\" y=\"58\" width=\"31\" height=\"39\" rx=\"11\" fill=\"url(#ashell)\"/>\n      \u003cpath d=\"M84 30c44 0 57 12 57 46s-17 42-57 42-57-10-57-42 14-46 57-46Z\" fill=\"url(#abody)\"/>\n      \u003crect x=\"36\" y=\"48\" width=\"96\" height=\"57\" rx=\"25\" fill=\"url(#avisor)\"/>\n    \u003c/g>\n    \u003cpath d=\"M43 58q8-10 21-10h35\" fill=\"none\" stroke=\"#fff\" opacity=\".3\" stroke-width=\"3\"/>\n    \u003cpath d=\"M78 37h12\" stroke=\"#7066f4\" stroke-width=\"4\"/>\n    \u003cpath d=\"M20 71v11m128-11v11\" stroke=\"#fff\" stroke-width=\"3\" opacity=\".75\"/>\n    \u003crect x=\"71\" y=\"124\" width=\"26\" height=\"25\" rx=\"9\" fill=\"url(#acolor)\"/>\n    \u003ctext x=\"84\" y=\"143\" font-size=\"18\" font-weight=\"800\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" fill=\"white\">A\u003c/text>\n    \u003cg class=\"eye\" fill=\"#a7eaff\">\n      \u003crect x=\"56\" y=\"65\" width=\"10\" height=\"18\" rx=\"5\"/>\u003crect x=\"102\" y=\"65\" width=\"10\" height=\"18\" rx=\"5\"/>\n    \u003c/g>\n    \u003cpath d=\"M77 86q7 7 14 0\" stroke=\"#a7eaff\" stroke-width=\"3.5\" fill=\"none\"/>\n    \u003cg stroke=\"#adadff\" stroke-width=\"3.5\">\u003cpath d=\"M48 86h5m62 0h5\" opacity=\".9\"/>\u003c/g>\n    \u003cpath d=\"M130 16v12m-6-6h12M29 38v8m-4-4h8\" stroke=\"#7066f4\" stroke-width=\"3\"/>\n    \u003ccircle cx=\"82\" cy=\"14\" r=\"2.5\" fill=\"#fff\" opacity=\".8\"/>\n    \u003c/g>\u003c/svg>\u003cb>主張代理 A\u003c/b>\u003csmall>A2A Client\u003c/small>\u003c/button>\n        \u003cbutton class=\"actor bot-b\" id=\"actor-b\" data-detail=\"server\">\u003csvg class=\"portrait\" viewBox=\"0 0 168 170\" aria-hidden=\"true\">\u003cdefs>\u003clinearGradient id=\"bshell\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\u003cstop stop-color=\"#83f6db\"/>\u003cstop offset=\"1\" stop-color=\"#089484\"/>\u003c/linearGradient>\u003clinearGradient id=\"bvisor\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\u003cstop stop-color=\"#123847\"/>\u003cstop offset=\"1\" stop-color=\"#121d3d\"/>\u003c/linearGradient>\u003clinearGradient id=\"bbody\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\u003cstop stop-color=\"#fff\"/>\u003cstop offset=\"1\" stop-color=\"#d5f7ef\"/>\u003c/linearGradient>\u003clinearGradient id=\"bcolor\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\u003cstop stop-color=\"#26c8ab\"/>\u003cstop offset=\"1\" stop-color=\"#089484\"/>\u003c/linearGradient>\u003c/defs>\n      \u003cg stroke-linejoin=\"round\" stroke-linecap=\"round\">\n    \u003ccircle cx=\"84\" cy=\"88\" r=\"71\" fill=\"#d5f7ef\"/>\n    \u003cellipse cx=\"84\" cy=\"155\" rx=\"47\" ry=\"7\" fill=\"#089484\" opacity=\".15\"/>\n    \u003cg stroke=\"#134b59\" stroke-width=\"2.7\">\n      \u003cpath d=\"M71 121q-22 10-21-4l8-16 17 8m22 12q22 10 21-4l-8-16-17 8\" fill=\"#26c8ab\"/>\n      \u003cpath d=\"M58 117q-20 6-20 25 4 11 15 3l12-19m42-9q21 6 20 25-3 11-14 3l-10-18\" fill=\"url(#bbody)\"/>\n      \u003cpath d=\"M61 116c-11 5-6 31 7 36q17 5 32 0c15-5 17-31 8-36Z\" fill=\"url(#bbody)\"/>\n      \u003cpath d=\"M63 117q20 11 42 0\" stroke=\"#089484\" stroke-width=\"4.5\" fill=\"none\"/>\n      \u003cpath d=\"M84 43V19\" stroke-width=\"4.6\"/>\n      \u003ccircle cx=\"84\" cy=\"16\" r=\"8\" fill=\"url(#bshell)\"/>\n      \u003crect x=\"13\" y=\"58\" width=\"31\" height=\"39\" rx=\"11\" fill=\"url(#bshell)\"/>\n      \u003crect x=\"124\" y=\"58\" width=\"31\" height=\"39\" rx=\"11\" fill=\"url(#bshell)\"/>\n      \u003cpath d=\"M84 30c44 0 57 12 57 46s-17 42-57 42-57-10-57-42 14-46 57-46Z\" fill=\"url(#bbody)\"/>\n      \u003crect x=\"36\" y=\"48\" width=\"96\" height=\"57\" rx=\"25\" fill=\"url(#bvisor)\"/>\n    \u003c/g>\n    \u003cpath d=\"M43 58q8-10 21-10h35\" fill=\"none\" stroke=\"#fff\" opacity=\".3\" stroke-width=\"3\"/>\n    \u003cpath d=\"M78 37h12\" stroke=\"#26c8ab\" stroke-width=\"4\"/>\n    \u003cpath d=\"M20 71v11m128-11v11\" stroke=\"#fff\" stroke-width=\"3\" opacity=\".75\"/>\n    \u003crect x=\"71\" y=\"124\" width=\"26\" height=\"25\" rx=\"9\" fill=\"url(#bcolor)\"/>\n    \u003ctext x=\"84\" y=\"143\" font-size=\"18\" font-weight=\"800\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" fill=\"white\">B\u003c/text>\n    \u003cg class=\"eye\" fill=\"#83ffdb\">\n      \u003crect x=\"56\" y=\"65\" width=\"10\" height=\"18\" rx=\"5\"/>\u003crect x=\"102\" y=\"65\" width=\"10\" height=\"18\" rx=\"5\"/>\n    \u003c/g>\n    \u003cpath d=\"M77 86q7 7 14 0\" stroke=\"#83ffdb\" stroke-width=\"3.5\" fill=\"none\"/>\n    \u003cg stroke=\"#83f6db\" stroke-width=\"3.5\">\u003cpath d=\"M48 86h5m62 0h5\" opacity=\".9\"/>\u003c/g>\n    \u003cpath d=\"M130 16v12m-6-6h12M29 38v8m-4-4h8\" stroke=\"#26c8ab\" stroke-width=\"3\"/>\n    \u003ccircle cx=\"82\" cy=\"14\" r=\"2.5\" fill=\"#fff\" opacity=\".8\"/>\n    \n        \u003cpath d=\"m126 129 14 16\" stroke=\"#114859\" stroke-width=\"13\"/>\n        \u003cpath d=\"m126 129 14 16\" stroke=\"#33c3b1\" stroke-width=\"7\"/>\n        \u003ccircle cx=\"117\" cy=\"117\" r=\"19\" fill=\"#90e3ed\" fill-opacity=\".75\" stroke=\"#174657\" stroke-width=\"3\"/>\n        \u003ccircle cx=\"117\" cy=\"117\" r=\"15\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"/>\n        \u003cpath d=\"m110 117 5 5 9-11\" stroke=\"#114859\" stroke-width=\"3.5\" fill=\"none\"/>\u003c/g>\u003c/svg>\u003cb>查核代理 B\u003c/b>\u003csmall>A2A Server\u003c/small>\u003c/button>\n        \u003cbutton class=\"actor db\" id=\"actor-d\" data-detail=\"tool\">\u003csvg class=\"portrait\" viewBox=\"0 0 168 170\" aria-hidden=\"true\">\u003cdefs>\u003clinearGradient id=\"deepBlue\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\u003cstop stop-color=\"#abcbff\"/>\u003cstop offset=\"1\" stop-color=\"#709deb\"/>\u003c/linearGradient>\u003clinearGradient id=\"dbtop\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\u003cstop stop-color=\"#f2f9ff\"/>\u003cstop offset=\"1\" stop-color=\"#c2deff\"/>\u003c/linearGradient>\u003c/defs>\n      \u003cg stroke-linejoin=\"round\" stroke-linecap=\"round\">\n    \u003ccircle cx=\"84\" cy=\"89\" r=\"71\" fill=\"#e1edff\"/>\n    \u003cellipse cx=\"83\" cy=\"150\" rx=\"57\" ry=\"9\" fill=\"#3d5c9c\" opacity=\".15\"/>\n    \u003cg stroke=\"#274577\" stroke-width=\"2.7\">\n    \u003cpath d=\"M33 48v74c0 32 102 32 102 0V48\" fill=\"url(#deepBlue)\"/>\n    \u003cpath d=\"M33 68v29c0 32 102 32 102 0V68\" fill=\"url(#deepBlue)\"/>\n    \u003cpath d=\"M33 47v25c0 32 102 32 102 0V47\" fill=\"url(#deepBlue)\"/>\n    \u003cellipse cx=\"84\" cy=\"47\" rx=\"51\" ry=\"23\" fill=\"url(#dbtop)\"/>\n    \u003cellipse cx=\"84\" cy=\"47\" rx=\"34\" ry=\"12\" stroke=\"#6e9cdd\" stroke-width=\"2\" fill=\"#a7caff\"/>\n    \u003c/g>\n    \u003cpath d=\"M50 42q29-16 63-3\" fill=\"none\" stroke=\"white\" stroke-width=\"3\"/>\n    \u003cpath d=\"M46 71v6m0 19v6m0 19v6\" stroke=\"#f4fbff\" stroke-width=\"6\"/>\n    \u003cpath d=\"M56 78v3m0 21v4m0 21v4\" stroke=\"#cee5ff\" stroke-width=\"4\"/>\n    \u003cg transform=\"rotate(8 120 113)\" stroke=\"#2b4779\" stroke-width=\"2.6\">\n    \u003cpath d=\"M111 87h19l16 16v39q0 6-6 6h-32q-6 0-6-6V94q0-7 9-7\" fill=\"white\"/>\n    \u003cpath d=\"M130 87v10q0 6 6 6h10\" fill=\"#ccddfc\"/>\n    \u003cpath d=\"M112 112h23m-23 9h20m-20 9h14\" stroke=\"#658dd1\" stroke-width=\"3.5\"/>\n    \u003c/g>\n    \u003cpath d=\"M27 22v12m-6-6h12m112 29v8m-4-4h8\" stroke=\"#6392df\" stroke-width=\"3.2\"/>\n\u003c/g>\u003c/svg>\u003cb>規章資料庫\u003c/b>\u003csmall>Tool\u003c/small>\u003c/button>\n        \u003cbutton class=\"object talk\" data-do=\"mycase\" id=\"talk\">我想抵免 6 學分\u003c/button>\n        \u003cbutton class=\"object agentcard\" data-detail=\"card\">\u003ci data-i=\"card\">\u003c/i>Agent Card\u003c/button>\n        \u003cbutton id=\"edge-0\" class=\"wire-label submitline\" data-do=\"mycase\" aria-label=\"查看申請單\" title=\"查看申請單\">\u003ci data-i=\"file\">\u003c/i>\u003c/button>\n        \u003cbutton id=\"edge-1\" class=\"wire-label purple\" data-detail=\"a2a\">A2A\u003c/button>\n        \u003cbutton id=\"edge-2\" class=\"wire-label sea\" data-detail=\"mcp\">MCP\u003c/button>\n        \u003cbutton id=\"phaseChip\" class=\"object phaseChip\" data-do=\"stageData\" hidden>\u003c/button>\n        \u003cbutton id=\"packet\" aria-label=\"查看傳遞內容\" title=\"查看傳遞內容\" data-do=\"packet\" hidden>\u003ci data-i=\"mail\">\u003c/i>\u003c/button>\n      \u003c/div>\n      \u003cdiv id=\"caption\" class=\"mapbottom\">\u003c/div>\n    \u003c/section>\n    \u003caside id=\"action\" tabindex=\"-1\" class=\"panel action\" aria-label=\"申請操作\">\u003c/aside>\n    \u003csection id=\"history\" class=\"panel log\" aria-label=\"互動紀錄\">\u003c/section>\n  \u003c/section>\n  \u003csection id=\"test\" hidden aria-label=\"隨堂挑戰\">\u003c/section>\n  \u003cfooter>\u003cspan>\u003ci data-i=\"flask\">\u003c/i>離線模擬 \u003cb>·\u003c/b> 使用虛構資料與規章\u003c/span>\u003cdiv>\u003ca href=\"https://a2a-protocol.org/latest/specification/\" target=\"_blank\" rel=\"noopener noreferrer\">A2A v1.0 規格\u003ci data-i=\"external\">\u003c/i>\u003c/a>\u003cbutton data-do=\"guide\">教學與下載\u003c/button>\u003c/div>\u003c/footer>\n\u003c/main>\n\u003cdialog id=\"modal\" aria-labelledby=\"modal-title\">\u003cdiv id=\"inside\">\u003c/div>\u003c/dialog>\n\u003cdiv id=\"live\" class=\"sr-only\" aria-live=\"polite\">\u003c/div>\n\u003cdiv id=\"toast\" role=\"status\" hidden>\u003c/div>\n";
+function exportWebsite(){
+ const source=portableShell+'<script id="a2a-lesson">'+document.getElementById('a2a-lesson').textContent+'<'+ '/script>\n</body>\n</html>\n';
+ download('index.html',source,'text/html');
+}
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const paths={
+book:'M12 6Q7 2 2 5v15q5-3 10 0 5-3 10 0V5q-5-3-10 1v14',
+teacher:'M2 9 12 4 22 9 12 14Z M6 11v6q6 5 12 0v-6M22 9v8',
+reset:'M3 4v6h6M4 9a9 9 0 1 1 .6 8',
+clock:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0M12 6.5V12l4 2.2',
+flow:'M3 3h7v7H3zM14 14h7v7h-7zM10 6.5h4a3.5 3.5 0 0 1 3.5 3.5v4M6 14v4h4',
+map:'M9 3h6v6H9zM3 15h6v6H3zM15 15h6v6h-6zM12 9v3M6 15v-3h12v3',
+compare:'M3 5h7v14H3zM14 5h7v14h-7zM6.5 9v5M17.5 11v4',
+quiz:'M8 5H5v16h14V5h-3M8 3h8v4H8z M8 13l3 3 5-5',
+expand:'M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6',
+shrink:'M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6',
+card:'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM14 10h5m-5 4h4M10 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0M5 16q3-4 6 0',
+file:'M6 2h8l5 5v15H5V2zM14 2v6h5M9 12h6m-6 4h5',
+mail:'M2 5h20v14H2zM2 6l10 7 10-7',
+send:'m21 3-7.5 18-3.3-7.2L3 10.5zM10.2 13.8 21 3',
+flask:'M9 3h6m-5 0v7L4 19q-.5 2 2 2h12q2.5 0 2-2l-6-9V3M8 14h8',
+external:'M14 3h7v7m0-7L10 14M10 5H4v15h15v-6',
+log:'M3 12a9 9 0 1 1 3 7M3 5v7h6M12 7v5l4 2',
+check:'M4 12l5 5L20 6',close:'M6 6l12 12M18 6 6 18',
+touch:'M9 13V6a2 2 0 0 1 4 0v5l2-1 5 2v5l-3 5h-7l-6-8q0-3 3-1l2 2v-2M5 9a6.5 6.5 0 1 1 12-1',
+play:'M7 4v16l13-8Z',pause:'M8 5v14m8-14v14',stop:'M5 6l10 6L5 18ZM19 5v14',
+list:'M8 6h13M8 12h13M8 18h13M3 6h.3M3 12h.3M3 18h.3',plus:'M12 5v14M5 12h14',
+tip:'M9 17h6M10 21h4M9 17c0-4-4-3-4-9a7 7 0 1 1 14 0c0 6-4 5-4 9',
+code:'M7 6 1 12l6 6M17 6l6 6-6 6M14 4l-4 16',
+db:'M3 6v12c0 5 18 5 18 0V6M3 6c0-5 18-5 18 0S3 11 3 6M3 12c0 5 18 5 18 0',
+save:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+eye:'M2 12q10-15 20 0-10 15-20 0M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+person:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21v-2a8 6 0 0 1 16 0v2',
+badge:'M20 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M8 17l-1 5 5-2 5 2-1-5M9 10l2 2 4-4',
+route:'M3 12h18m-5-5 5 5-5 5',
+info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 8v.1m0 4v5'};
+const icon=k=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
+$$('[data-i]').forEach(i=>i.outerHTML=icon(i.dataset.i));
+const esc=x=>String(x).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const code=o=>'<pre tabindex="0"><code>'+esc(JSON.stringify(o,null,2))+'</code></pre>';
+const btn=(act,label,ic='',type='primary')=>'<button class="'+type+'" data-do="'+act+'">'+(ic?icon(ic):'')+label+'</button>';
+const detail=(k,label,ic='',type='link')=>'<button class="'+type+'" data-detail="'+k+'">'+(ic?icon(ic):'')+label+'</button>';
+const pill=(st)=>'<span class="status '+(st==='COMPLETED'?'finished':st==='INPUT_REQUIRED'?'wait':'')+'">'+st+'</span>';
+const claim={applicant:'林小禾',requestedCredits:6,priorCredits:null};
+const rule={source:'教學用抵免辦法',version:'v1',article:3,text:'每位學生在學期間累計抵免學分不得超過 6 學分。'};
+const agentCard={name:'學分抵免查核代理 B',description:'依規章與歷年紀錄查核本次抵免額度。',version:'1.0.0',supportedInterfaces:[{url:'https://review.example/a2a',protocolBinding:'JSONRPC',protocolVersion:'1.0'}],capabilities:{streaming:false,pushNotifications:false},defaultInputModes:['text/plain','application/json'],defaultOutputModes:['application/json'],skills:[{id:'check-credit',name:'學分抵免查核',description:'查核指定條文與申請額度，列出剩餘額度。',tags:['學分','抵免','查核']}]};
+const result=(n,r=6)=>n===null?null:Math.min(r,Math.max(0,6-n));
+const report=(id,n=2,r=6)=>({artifactId:id,name:'抵免查核報告',parts:[{data:{article:'教學用抵免辦法第 3 條',requestedCredits:r,priorCredits:n,limit:6,eligibleCredits:result(n,r),eligibleInFull:result(n,r)===r}}]});
+const msg=(id,text,data,more={})=>({messageId:id,role:'ROLE_USER',...more,parts:[{text},{data}]});
+const request=msg('M001','請獨立核對第 3 條，查核本次申請能否全額抵免。',{requestedCredits:6,proposedCredits:6});
+const supplement=msg('M003','補上歷年抵免紀錄。',{priorCredits:2},{taskId:'T001',contextId:'C001'});
+const recheck=msg('M004','初審與查核不一致，請依完整資料再次覆核。',{requestedCredits:6,priorCredits:2},{contextId:'C001',referenceTaskIds:['T001']});
+const ask={messageId:'M002',role:'ROLE_AGENT',contextId:'C001',taskId:'T001',parts:[{text:'請提供歷年已抵免的學分數。'}]};
+const task=(state,id='T001',art=null)=>({id,contextId:'C001',status:{state:'TASK_STATE_'+state,...(state==='INPUT_REQUIRED'?{message:ask}:{})},...(art?{artifacts:[art]}:{})});
+const call=m=>({message:m,configuration:{returnImmediately:true}});
+const lookup={tool:'read_policy',arguments:{article:3}};
+const key='a2a-tw-lab-v1';
+const blankNotes=()=>Array.from({length:3},()=>({guess:null,note:'',oral:false,done:false}));
+const fresh=()=>({phase:'idle',notes:blankNotes(),stage:0,seen:[],quiz:[],q:0,finished:false,choice:2,history:false,compareSeen:[]});
+let s=fresh();
+try{const old=JSON.parse(localStorage.getItem(key));if(old&&[0,1,2,3].includes(old.stage)&&Array.isArray(old.seen)&&Array.isArray(old.quiz)){
+ s={...s,...old};
+ if(!Array.isArray(old.notes)||old.notes.length!==3||!['idle','predict','observe','explain','feedback'].includes(s.phase)) {
+   s.notes=blankNotes();s.stage=0;s.phase='idle';s.history=false
+ }
+ if(s.stage===3)s.phase='idle'
+}}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
+let view='lab',allLogs=false,run=null,coords=[],frame=0,modalScreen=null,stack=[],wasPlaying=false;
+const ends=[0,4,8,16];
+const animateOK=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const g=(from,to,edge,what,tag,obj,explain,topics,ic='mail')=>({from,to,edge,what,tag,obj,explain,topics,ic});
+const events=[
+ g('申請人','',null,'申請單已備妥，等待你送出。','申請單',claim,'這是模擬校務系統的表單。一旦送出，主張代理 A 就會代你處理後續工作。',['user','client'],'file'),
+ g('申請人','代理 A','ua','你送出 6 學分的抵免申請。','校務表單',claim,'你只需提出需求。A 依第 3 條的上限暫估 6 學分，仍須請 B 獨立查核。',['user','client'],'send'),
+ g('代理 A','代理 B','cb','A 讀取 B 的名片，確認它能查核學分。','Agent Card',agentCard,'A 讀取 B 公開的服務說明。判斷是否會查核要看 skills，是否支援串流則要看 capabilities。',['card','skill','cap','discovery','endpoint'],'card'),
+ g('代理 A','代理 B','ab','A 送出查核委託，初步建議抵免 6 學分。','SendMessage',call(request),'這是 A2A 的 SendMessage 請求內容。文字和結構化資料是同一則 Message 裡的兩個 Part。',['a2a','message','part','client']),
+ g('代理 B','代理 A','ba','B 建立查核任務 T001，開始處理。','Task',task('WORKING'),'B 回傳可追蹤的 Task。工作編號由 B 指派，放在 Task.id。初次委託時 A 不會自己填入新任務編號。',['task','state','context','server'],'quiz'),
+ g('代理 B','規章工具','bd','B 自行查詢抵免辦法第 3 條。','MCP',lookup,'這一步是 B 使用自己的規章工具。此處只呈現工具名稱與引數，教學模擬讓你看見 B 內部的操作。',['mcp','tool','server'],'db'),
+ g('規章工具','代理 B','db','第 3 條規定，累計上限為 6 學分。','查核依據',rule,'規章庫只提供條文，沒有你的歷年成績。累計上限要扣除先前已經抵免的學分。',['mcp','tool'],'book'),
+ g('代理 B','代理 A','ba','B 需要歷年紀錄，T001 暫停等待補件。','TaskStatus',task('INPUT_REQUIRED'),'A 以 GetTask 取得更新。B 將補件要求放在 status.message，任務仍未結束。',['state','message','task','poll'],'info'),
+ g('代理 A','申請人','au','A 轉達補件通知，請你提供歷年紀錄。','補件通知',{notice:'請提供歷年已抵免學分。',case:'C001'},'你從申請介面收到通知，由 A 負責與 B 互動。資料未提供與紀錄為 0 有不同意義。',['user','client','state'],'file'),
+ g('申請人','代理 A','ua','你補交了已抵免 2 學分的紀錄。','歷年紀錄',{priorCredits:2},'使用範例紀錄即可補件。你的申請總額仍為 6 學分。',['user','context'],'file'),
+ g('代理 A','代理 B','ab','A 以新訊息 M003 補件，沿用 T001。','SendMessage',call(supplement),'補件有自己的 messageId，並透過 taskId 指向尚未完成的查核工作。',['message','part','task','context']),
+ g('代理 B','代理 A','ba','T001 已完成，B 交付可抵免 4 學分的報告。','Artifact',task('COMPLETED','T001',report('R001')),'B 依第 3 條算出 6 − 2 = 4。COMPLETED 表示查核已完成，實際可抵免額度寫在 Artifact。',['artifact','task','state'],'badge'),
+ g('代理 A','代理 B','ab','初審與查核不同，A 另發一則覆核委託。','SendMessage',call(recheck),'本例的教學系統要求結論不同就再次覆核。新訊息沿用 C001，透過 referenceTaskIds 引用已完成的 T001。',['context','message','task']),
+ g('代理 B','規章工具','bd','B 建立 T002，依完整資料重查第 3 條。','MCP',lookup,'B 已接受新一輪工作，再次透過工具讀取原文。舊任務 T001 保持已完成。',['task','tool','mcp'],'db'),
+ g('規章工具','代理 B','db','B 重新取得規章原文並核對剩餘額度。','查核依據',rule,'兩輪都讀取同一版規章，查核結果應可重現。正式系統可另外保存查詢證據。',['mcp','tool'],'book'),
+ g('代理 B','代理 A','ba','覆核 T002 完成，結果仍為 4 學分。','Artifact',task('COMPLETED','T002',report('R002')),'T001 和 T002 在同一個 C001 中，各自保有任務狀態與報告。A 用補齊的資料重算，與 B 一致。',['artifact','task','context'],'badge'),
+ g('代理 A','申請人','au','你收到結果，本次可抵免 4 學分。','審查結果',{requestedCredits:6,eligibleCredits:4,article:3},'主張代理 A 彙整本案結果。這是虛構規章下的模擬判定，實際校務規定須向學校查詢。',['user','artifact','a2a'],'file')
+];
+
+const terms={
+user:['User','使用者','提出目標的人，也可以是另一個自動系統。','你是林小禾，負責提出 6 學分申請、補交自己的紀錄與查看結果。',claim],
+client:['A2A Client','主張代理 A','發起 A2A 請求的一方，可以是應用程式或代理人。','A 負責受理、初審及回覆你。它讀取 B 的名片，將初步建議與申請額度交給 B。',call(request)],
+server:['A2A Server','查核代理 B','透過相容介面接受請求的代理人系統，可直接回覆訊息，也可建立能追蹤的工作。','B 負責獨立確認條文和額度。A 不需知道 B 使用哪個模型。',task('WORKING')],
+remote:['Remote Agent','遠端代理人','從發起方的角度描述對端接受委託的代理人。','A 稱 B 為遠端代理人。B 透過 A2A Server 介面提供查核服務，並非多出第三位代理人。',agentCard.supportedInterfaces[0]],
+card:['Agent Card','代理人名片','以 JSON 描述代理人的身分、技能、可用的介面、協定功能和驗證要求。','A 讀到 B 的名片，知道它擅長學分抵免查核，還能取得送件的端點。這張名片沒有你的成績。',agentCard],
+skill:['Agent Skill','代理人技能','說明代理人能處理哪一類工作，以及可接受的輸入與輸出。','B 的技能是「學分抵免查核」。決定是否委託 B，可以先看 skills。',agentCard.skills[0]],
+cap:['Agent Capabilities','協定功能','描述代理人支援的選用通訊功能。','範例的 B 支援抵免查核，沒有開啟串流與推播。兩者可以同時成立。',agentCard.capabilities],
+discovery:['Agent Discovery','代理人探索','用已知網址、目錄或預先設定，找到並讀取代理人名片。','A 先找到 B，讀取它公開的技能、端點與資料格式。',{'名片位置示例':'https://review.example/.well-known/agent-card.json'}],
+endpoint:['Endpoint','服務端點','用戶端按指定協定傳送請求的網路位置。','B 的名片列出服務位置、通訊方式與版本。此處的 .example 網址只用於教材。',agentCard.supportedInterfaces[0]],
+message:['Message','訊息','雙方一次溝通的內容。每則訊息有自己的 messageId、傳送者角色與內容單元。','M001 是 A 對 B 的委託。即使 A 也是代理人，從用戶端傳往伺服端的訊息仍使用 ROLE_USER。',request],
+part:['Part','內容單元','一則訊息或一份成果裡的一個內容區塊。每個 Part 選用 text、data、url 或 raw 其中一種內容。','M001 同時帶有文字說明與申請資料，共有兩個 Part。',request.parts],
+task:['Task','任務','有識別碼及狀態的一件工作。簡單問題也可直接以訊息回答，無須每次建立任務。','B 建立 T001。後續補件要在新訊息的 taskId 引用這件工作。終止後，若需正式覆核就另開工作。',task('WORKING')],
+state:['Task State','任務狀態','用來判斷工作進行中、需要協助，或已經結束。','資料不足時進入 INPUT_REQUIRED，補件後可以繼續。COMPLETED 只代表工作成功結束，額度要讀查核報告。',task('INPUT_REQUIRED')],
+artifact:['Artifact','任務成果','由一件任務產生的交付內容，例如檔案或結構化的查核報告。','報告保留條文、累計上限與剩餘額度。你可以用它確認結果和計算方式。',report('R001')],
+context:['Context','互動脈絡','contextId 將彼此相關的訊息與任務歸在一起。它不會自動分享代理人的內部記憶。','本案 C001 內，T001 是第一次查核。若有新一輪覆核，可沿用 C001 並以 referenceTaskIds 引用 T001。',recheck],
+poll:['Polling','輪詢','用戶端在不同時間主動查詢任務進度。','A 可以透過 GetTask 查詢 T001 有沒有需要補件。下方是查詢參數。',{id:'T001'}],
+stream:['Streaming','串流','在連線上陸續取得進度與部分成果，須先確認服務宣告支援。','例如 B 可以邊檢查邊傳回更新。本例的 B 沒有啟用串流，畫面中的信封移動僅模擬傳遞過程。',agentCard.capabilities],
+push:['Push Notification','推播通知','服務端主動將重要任務更新送至預先設定的 Webhook，需要雙方支援與設定。','長時間查核可用這種方式通知 A。範例 B 未啟用此功能。',agentCard.capabilities],
+authn:['Authentication','身分驗證','確認連線的一方是誰。','正式系統可以要求 A 先證明服務身分，再接受委託。這個模擬不用帳號或真實憑證。'],
+authz:['Authorization','授權','決定已辨識的身分可以執行哪些操作、存取哪些資料。','知道 A 是校務助理，不代表 A 能查看每個人的所有成績。本例只傳遞查核所需的數值。'],
+a2a:['Agent2Agent','代理人之間的協定','不同系統的代理人能透過共同格式探索能力、委託工作、追蹤狀態和接收成果。','A 把查核目標交給 B，B 自行決定如何處理。A 可以收到任務狀態和報告，不需共用 B 的提示或工具。',call(request)],
+mcp:['Model Context Protocol','代理人使用工具','MCP 讓應用程式以共同方式使用工具與資源。','B 用規章工具取得第 3 條，再由 B 判讀條文。下方是簡化的操作紀錄。',lookup],
+tool:['Tool','規章資料庫','本例將規章資料庫透過查詢工具提供給 B，工具按要求回傳指定條文。','只有 B 會讀取這項工具。規章庫不含你的歷年紀錄，因此可能需要你補件。',rule]
+};
+const core=Object.keys(terms).slice(0,20);
+const related={user:['client','message'],client:['server','message','a2a'],server:['remote','card','task'],remote:['server','client'],card:['discovery','skill','cap','endpoint'],skill:['cap','card'],cap:['skill','stream','push'],discovery:['card','endpoint'],endpoint:['authn','authz'],message:['part','task','context'],part:['message','artifact'],task:['state','context','artifact'],state:['task','poll','artifact'],artifact:['part','state','context'],context:['message','task'],poll:['stream','push'],stream:['poll','cap'],push:['poll','cap'],authn:['authz','endpoint'],authz:['authn','user'],a2a:['client','server','message','mcp'],mcp:['tool','server','a2a'],tool:['mcp','server']};
+const qs=[
+['代理 A 要確認 B 能不能查核抵免資格，名片上哪個欄位最有用？',['capabilities.streaming','skills','supportedInterfaces'],1,'skills 說明業務技能。streaming 關係到回報方式，supportedInterfaces 則列出連線資訊。','skill'],
+['B 已接下查核任務，還缺歷年紀錄。它此時應該回報什麼狀態？',['FAILED','REJECTED','INPUT_REQUIRED'],2,'B 仍可在補件後繼續，這是等待輸入。失敗或拒絕會讓原任務終止。','state'],
+['你補交歷年紀錄時，A 應如何讓 B 知道要繼續原本的 T001？',['送新訊息，taskId 指向 T001','沿用原訊息編號 M001','只附上規章第 3 條'],0,'每則訊息有自己的識別碼。補件要引用尚未完成的任務，才能確定這一筆資料屬於哪份工作。','task'],
+['查核任務已完成，但申請 6 學分只符合 4 學分。應去哪裡確認實際額度？',['只看狀態 COMPLETED','讀取 Artifact 中的查核結果','讀取 Agent Card'],1,'COMPLETED 說明查核已成功完成，Artifact 才承載額度與依據。名片只說明代理人能做什麼。','artifact'],
+['負責查核的代理人換成另一套系統，它也能自行調用規章工具。下列哪種分工符合這個案例？',['A 用 MCP 委託 B，B 用 A2A 查工具','兩段互動都必須使用 A2A','A 用 A2A 委託 B，B 用 MCP 讀條文'],2,'跨代理人委派採 A2A，讀取工具資源可採 MCP。替換 B 時，還要確認它的技能、資料格式和連線條件相容。','a2a'],
+['B 的查核任務 T001 已結束。同案要再次正式覆核，哪個做法合適？',['保留 C001，另開工作並引用 T001','讓已完成的 T001 回到 WORKING','重送完全相同的 M001 與編號'],0,'同一脈絡可以包含多件工作。新請求帶 contextId 與 referenceTaskIds，由 B 指派新任務編號。','context']];
+const mark=k=>{if(core.includes(k)&&!s.seen.includes(k)){s.seen.push(k);save()}$('#count').textContent=s.seen.length+' / 20'};
+function say(t){$('#live').textContent=t}
+function ticket(n){return '<div class="ticket"><div><span>申請人</span><b>林小禾</b></div><div><span>申請項目</span><b>選修學分抵免</b></div><div><span>歷年已抵免</span>'+(n===null?'<b class="pending">尚未提供</b>':'<b>'+n+' 學分</b>')+'</div><div class="sum"><span>本次申請</span><b class="purple-text"><strong class="big">6</strong> 學分</b></div></div>'}
+function calc(n,r=6){return '<div class="ticket"><div><span>累計上限</span><b>6 學分</b></div><div><span>先前已抵免</span><b>'+n+' 學分</b></div><div class="sum"><span>本次可抵免</span><b class="green-text"><strong class="big">'+result(n,r)+'</strong> / '+r+' 學分</b></div></div>'}
+function step(n){return '<div><div class="stepno">第 '+(n+1)+' 步，共 4 步<span>'+['申請','委託','補件','結果'][n]+'</span></div><div class="steps">'+[0,1,2,3].map(i=>'<i class="'+(i<=n?'done':'')+'"></i>').join('')+'</div></div>'}
+const titleBlock=(title,p)=>'<div><h2>'+title+'</h2><p>'+p+'</p></div>';
+const box=t=>'<div class="push">'+t+'</div>';
+const tip=t=>'<div class="tip">'+icon('tip')+'<span>'+t+'</span></div>';
+// Each pause occurs after the last piece of context and before the next response.
+const moments=[
+ {
+  stopAt:1, name:'尋找查核代理', label:'確認技能', focus:'card',
+  title:'A 怎麼知道 B 能接案？',
+  prompt:'A 收到你的申請，想請 B 獨立查核。送出委託前，A 會先查什麼？',
+  options:['B 使用哪一個語言模型','B 的名片列出哪些技能','B 能不能即時串流進度'], correct:1,
+  observe:'A 先讀 B 的名片，確認有「學分抵免查核」技能後才送出委託。B 接下任務 T001。',
+  evidence:[2,3,4], facts:[['名片 skills','學分抵免查核'],['串流 streaming','未啟用']],
+  why:'B 沒有開啟串流，為什麼仍能接下查核？',
+  stem:'從名片上的兩個欄位，我看出……',
+  guide:'名片上的 skills 說明能承接的工作。即使 streaming 為 false，A 也能用 GetTask 主動查詢 T001 的進度。',
+  hints:[
+   '模型名稱無法告訴 A 能否查核學分。B 在名片的 skills 欄位列出了這項技能。',
+   '你找對了欄位。名片上的 skills 直接列出 B 能承接的工作。',
+   '串流決定進度怎麼傳。B 雖未啟用串流，skills 仍列出「學分抵免查核」。'
+  ],
+  keyword:'Agent Card', link:'card', next:'繼續觀看查核'
+ },
+ {
+  stopAt:6, name:'歷年紀錄缺漏', label:'資料不足', focus:'server',
+  title:'缺少紀錄，B 會怎麼做？',
+  prompt:'第 3 條規定累計上限為 6 學分。B 找到了條文，卻不知道你過去抵免過多少學分。',
+  options:['宣告任務失敗','讓原任務等待補件','把缺少的紀錄當成 0 學分','直接完成查核'], correct:1,
+  observe:'B 回傳補件要求，A 將通知轉給你。原本的工作仍保留在 T001。',
+  evidence:[6,7,8], facts:[['任務編號','T001'],['目前狀態','INPUT_REQUIRED']],
+  why:'為什麼「沒有提供」和「已抵免 0 學分」會讓 B 做出不同反應？',
+  stem:'如果 B 直接填入 0，就可能……',
+  guide:'已確認為 0 學分時，B 能算出還剩 6 學分。數值未知時，B 用 INPUT_REQUIRED 等待補件。A 補件時可沿用原本的 taskId。',
+  hints:[
+   '宣告失敗會結束 T001。B 仍能等你補件，所以把任務保留在等待輸入的狀態。',
+   '你注意到資料還能補齊。B 保留 T001，等你提供歷年紀錄就能接著查核。',
+   '填 0 等於認定你從未抵免。紀錄還沒提供，B 得先問你，才能算出剩餘額度。',
+   '知道上限是 6 學分，還缺已用額度。B 得先取得這筆資料才能完成查核。'
+  ],
+  keyword:'Task State', link:'state', next:'查看補件通知'
+ },
+ {
+  stopAt:11, name:'同案再次覆核', label:'結論不一致', focus:'a2a',
+  title:'覆核能沿用原任務嗎？',
+  prompt:'同一份申請（C001），A 初估 6 學分，B 查出只剩 4 學分。查核任務 T001 已完成，依本案例規則，雙方結論不同就要覆核。',
+  options:['讓 T001 回到執行中','另開工作，捨棄舊案脈絡','沿用 C001，另開任務並引用 T001'], correct:2,
+  observe:'A 在 C001 內引用 T001。B 建立新任務 T002，再查第 3 條，交付 4 學分的覆核報告。',
+  evidence:[11,12,15], facts:[['共同脈絡','C001'],['查核與覆核','T001、T002']],
+  why:'補件能沿用 T001，為什麼這次覆核要建立 T002？',
+  stem:'兩次都是同一份申請，但 T001 的狀態……',
+  guide:'補件時 T001 還在等待輸入，覆核時它已完成。本案例要求再查一次，因此 A 沿用 contextId（C001），以 referenceTaskIds 引用 T001，由 B 建立 T002。',
+  hints:[
+   'T001 已經完成，無法回到執行中。B 在同一份申請 C001 下建立 T002 來覆核。',
+   '另開任務這一步答對了。還要保留 C001 並引用 T001，才能追溯 T002 覆核的是哪次查核。',
+   '你分清了申請與任務。C001 串起同一份申請，T001 和 T002 分別保留兩次查核結果。'
+  ],
+  keyword:'Context', link:'context', next:'查看抵免結果'
+ }
+];
+const inMoment=()=>view==='lab'&&s.phase!=='idle'&&s.stage<3;
+const moment=()=>moments[s.stage];
+const entry=()=>s.notes[s.stage];
+const noteCount=()=>s.notes.filter(r=>r.done).length;
+const labels=['預測','觀察','解釋'];
+const firstLine=()=>inMoment()&&s.phase!=='predict'?ends[s.stage+1]:ends[s.stage];
+const actual=(m,r)=>r.guess===m.correct;
+function progressHeader(n,phase){
+ const step=['predict','observe','explain'].indexOf(phase==='feedback'?'explain':phase);
+ return '<div class="poe-header"><div class="stepno">互動情境 '+(n+1)+' / 3<span>'+moments[n].name+'</span></div><ol aria-label="學習步驟" class="poe-track">'+labels.map((t,i)=>'<li'+(step===i?' aria-current="step"':'')+' class="'+(i<step?'past':'')+'">'+icon(i<step?'check':['tip','eye','book'][i])+t+'</li>').join('')+'</ol></div>'
+}
+function facts(m){return '<div class="facts">'+m.facts.map(([name,value])=>'<div><span>'+name+'</span><b>'+value+'</b></div>').join('')+'<button class="link" data-do="evidence">'+icon('code')+'檢視原始紀錄</button></div>'}
+// Keep the verdict about the prediction separate from the student's own explanation.
+function predictionResult(m,r){
+ const correct=actual(m,r);
+ return {
+  correct,verdict:correct?'預測正確':'預測錯誤',
+  mine:m.options[r.guess],expected:m.options[m.correct],
+  label:correct?'判斷依據':'關鍵差異',reason:m.hints[r.guess]
+ }
+}
+function comparison(m,r,brief=false){
+ const x=predictionResult(m,r),symbol=x.correct?'check':'close';
+ const row=(label,text,kind,k)=>'<div class="answer-line '+kind+'"><dt>'+icon(k)+label+'</dt><dd>'+esc(text)+'</dd></div>';
+ return '<div class="prediction '+(x.correct?'aligned':'missed')+'">'+
+  '<div class="verdict"><span>'+icon(symbol)+'</span><strong>'+x.verdict+'</strong></div>'+
+  '<dl class="answer-pair">'+row('我的預測',x.mine,'my-answer',symbol)+row('預期答案',x.expected,'expected','check')+'</dl>'+
+  (brief?'':'<p class="diagnosis"><b>'+x.label+'</b> '+esc(x.reason)+'</p>')+'</div>';
+}
+function studentNote(r){return r.oral?'已和同學口頭討論':r.note.trim()}
+function poePanel(){
+ const m=moment(),r=entry();
+ const head=progressHeader(s.stage,s.phase);
+ if(s.phase==='predict'){
+  const options=m.options.map((v,i)=>'<label class="poe-option"><input type="radio" name="guess" value="'+i+'" '+(r.guess===i?'checked':'')+'><span>'+v+'</span></label>').join('');
+  return head+titleBlock(m.title,m.prompt)+'<fieldset class="poe-choices"><legend class="sr-only">預測接下來的情況</legend>'+options+'</fieldset>'+box('<button class="primary" data-do="observe" '+(r.guess===null?'disabled':'')+'>'+icon('play')+'確認預測，觀看結果</button>');
+ }
+ if(s.phase==='observe'){
+  return head+comparison(m,r)+titleBlock('實際觀察',m.observe)+facts(m)+box(btn('explain','我來解釋','book'));
+ }
+ if(s.phase==='explain'){
+  return head+comparison(m,r,true)+'<h2 id="reason-prompt">'+m.why+'</h2>'+btn('evidence','再看一次關鍵紀錄','code','link')+
+   '<div class="writing"><label for="reason">用自己的話解釋</label><textarea id="reason" aria-labelledby="reason-prompt" placeholder="'+m.stem+'" rows="3" maxlength="300" '+(r.oral?'disabled':'')+'>'+esc(r.note)+'</textarea><div class="metanote" id="reason-count">'+r.note.length+' / 300</div></div>'+
+   '<label class="oral"><input type="checkbox" id="oral" '+(r.oral?'checked':'')+'>我已和同學口頭討論，改用口述</label>'+
+   box('<button data-do="reveal" class="primary" '+(!r.oral&&!r.note.trim()?'disabled':'')+'>'+icon('compare')+'對照參考解釋</button>');
+ }
+ const note=r.oral?'<p>已和同學口頭討論</p>':'<p class="preserve">'+esc(studentNote(r))+'</p>';
+ return head+comparison(m,r)+
+  '<div class="own-reason"><h3>我的解釋</h3>'+note+'</div>'+
+  '<div class="correction"><h3>參考解釋</h3><p>'+m.guide+'</p></div>'+
+  '<div class="row note-actions">'+btn('revise','修改我的解釋','book','link')+detail(m.link,m.keyword,'','tag')+'</div>'+box(btn('finishMoment',m.next,m.next==='繼續觀看查核'?'play':'file'));
+}
+function locateExercise(){
+ if($('#map').classList.contains('focused'))focusMap(false);
+ const panel=$('#action');
+ panel.focus({preventScroll:true});
+ const rect=panel.getBoundingClientRect();
+ if(rect.top<0||rect.bottom>window.innerHeight||window.innerWidth<=1000)panel.scrollIntoView({block:'start',behavior:'instant'});
+ say(panel.innerText);
+}
+function setPhase(p){
+ s.phase=p;save();draw();locateExercise()
+}
+function poeAction(act){
+ if(!inMoment()||run)return;
+ const r=entry();
+ if(act==='observe'&&s.phase==='predict'&&r.guess!==null){
+   s.phase='observe';save();startSegment(s.stage+1,'watch')
+ }else if(act==='evidence'&&s.phase!=='predict')openScreen('evidence');
+ else if((act==='explain'&&s.phase==='observe')||(act==='revise'&&s.phase==='feedback'))setPhase('explain');
+ else if(act==='reveal'&&s.phase==='explain'&&(r.oral||r.note.trim()))setPhase('feedback');
+ else if(act==='finishMoment'&&s.phase==='feedback'){
+  r.done=true;s.stage++;s.phase='idle';save();
+  if(s.stage===1)startSegment(2);
+  else {draw();locateExercise()}
+ }
+}
+document.addEventListener('change',e=>{
+ if(!inMoment()||run)return;
+ const t=e.target;
+ if(t.name==='guess'&&s.phase==='predict'){
+  entry().guess=+t.value;save();$('[data-do=observe]').disabled=false
+ }
+ if(t.id==='oral'&&s.phase==='explain'){
+  entry().oral=t.checked;save();$('#reason').disabled=t.checked;
+  $('[data-do=reveal]').disabled=!(t.checked||entry().note.trim())
+ }
+});
+document.addEventListener('input',e=>{
+ if(e.target.id!=='reason'||s.phase!=='explain'||!inMoment())return;
+ entry().note=e.target.value.slice(0,300);
+ $('#reason-count').textContent=entry().note.length+' / 300';
+ $('[data-do=reveal]').disabled=!(entry().oral||entry().note.trim());save();
+});
+function evidenceBody(m){
+ return '<p>依發生順序查看這個情境用到的資料。點開每一筆可讀取 JSON 節錄。</p>'+m.evidence.map((id,i)=>{
+  const e=events[id];
+  return '<div class="ev"><span class="metanote">'+e.from+'　傳給　'+e.to+'</span><h4>'+e.what+'</h4><details '+(i===(m.focus==='card'?0:1)?'open':'')+'><summary>'+icon('code')+e.tag+'</summary>'+code(e.obj)+'</details></div>';
+ }).join('')
+}
+// Old saved progress uses the same option indices. Never show an upcoming answer.
+function observed(i){
+ const r=s.notes[i];
+ if(!r||!Number.isInteger(r.guess)||!moments[i].options[r.guess])return false;
+ return r.done||(i===s.stage&&['observe','explain','feedback'].includes(s.phase)&&run?.mode!=='watch');
+}
+const canReview=i=>s.notes[i].done||(i===s.stage&&s.phase==='feedback');
+const pendingText=i=>i===s.stage&&s.phase!=='idle'?'進行中':'尚未完成';
+const hasResult=()=>moments.some((_,i)=>observed(i));
+function journal(){
+ const entries=moments.map((m,i)=>{
+  const r=s.notes[i],head='<section class="entry"><h3>'+ (i+1)+' · '+m.name+'</h3>';
+  if(!observed(i))return head+'<p>'+pendingText(i)+'</p></section>';
+  const notes=canReview(i)?'<h4>解釋問題</h4><p>'+m.why+'</p><h4>我的解釋</h4><p class="preserve">'+esc(studentNote(r))+'</p><h4>參考解釋</h4><p>'+m.guide+'</p>':'<p>完成解釋後，就能回顧筆記與參考解釋。</p>';
+  return head+'<h4>'+m.title+'</h4>'+comparison(m,r)+
+   '<details class="reflection"><summary>'+icon('book')+'查看觀察與解釋</summary><div><h4>實際觀察</h4><p>'+m.observe+'</p>'+notes+'</div></details></section>';
+ }).join('');
+ return '<p>已完成 '+noteCount()+' / 3 個情境。這裡只標示預測選項的正誤。預測不計分，文字解釋供你自行對照。</p>'+entries+(hasResult()?btn('recordFile','下載學習紀錄','save'):'');
+}
+function notesExport(){
+ const lines=['三個互動情境（預測不計分）　已完成 '+noteCount()+' / 3'];
+ moments.forEach((m,i)=>{
+  const r=s.notes[i];lines.push('',(i+1)+'. '+m.name);
+  if(!observed(i)){lines.push(pendingText(i));return}
+  const x=predictionResult(m,r);
+  lines.push('預測問題　'+m.title,'預測結果　'+x.verdict,'我的預測　'+x.mine,'預期答案　'+x.expected,x.label+'　'+x.reason,'實際觀察　'+m.observe,'關鍵證據　'+m.facts.map(a=>a.join(' ')).join('、'),'解釋問題　'+m.why);
+  if(studentNote(r))lines.push('我的解釋　'+studentNote(r));
+  if(canReview(i))lines.push('參考解釋　'+m.guide);
+  else lines.push('解釋尚未完成');
+ });
+ return lines.concat(['','隨堂挑戰']);
+}
+
+function action(){
+ let v='';
+ const panel=$('#action');
+ panel.classList.toggle('at-exercise',inMoment()&&!run);
+ if(view==='compare'){compareAction();return}
+ if(!run&&inMoment()){panel.innerHTML=poePanel();return}
+ if(run){
+  const e=events[run.i];
+  v=(run.mode==='watch'||run.mode==='rewatch'?progressHeader(run.to-1,'observe'):run.mode==='lead'?progressHeader(run.to-1,'intro'):step(run.to))+titleBlock(run.paused?'已暫停':e.from+(e.to?' 正在傳遞資料':' 處理中'),e.what)+'<div class="ticket"><div><span>傳遞內容</span><b>'+e.tag+'</b></div><div><span>接收方</span><b>'+e.to+'</b></div></div>'+box(btn('packet','查看這筆資料','code','secondary')+btn('pause',run.paused?'繼續播放':'暫停觀察',run.paused?'play':'pause'));
+ }else{
+  v=step(s.stage);
+  if(s.stage===0)v+=titleBlock('送出抵免申請','你是林小禾，想抵免 6 學分。送件後會停下 3 次，請先預測，再觀察和解釋。')+ticket(null)+box(btn('submit','送出申請','send'));
+  if(s.stage===1)v+=titleBlock('誰接下了查核？','A 初估可以全額抵免。它先查看 B 的名片，再委託 B 獨立查核。')+'<div class="ticket"><div><span>查核任務</span><b>T001</b></div><div><span>目前狀態</span>'+pill('WORKING')+'</div></div>'+detail('card','打開 B 的名片','card','secondary')+box(btn('follow','觀看查核過程','play'));
+  if(s.stage===2)v+=titleBlock('還需要你的紀錄','第 3 條限制的是累計學分。B 知道上限是 6，還不知道你用掉多少。')+'<div class="row tight">'+pill('INPUT_REQUIRED')+detail('state','為什麼暫停？')+'</div>'+(s.history?'<div class="ticket"><div><span>已抵免選修學分</span><b>2 學分</b></div><div><span>本次補件</span><b>歷年抵免紀錄</b></div></div>':tip('請開啟範例紀錄，補交後觀察任務編號有沒有改變。'))+box(s.history?btn('supplement','補交這份紀錄','send'):btn('record','開啟我的歷年紀錄','file'));
+  if(s.stage===3)v+=titleBlock('本次可抵免 4 學分','B 首次查核與 A 初估不同。系統自動覆核，兩方確認剩餘額度為 4 學分。')+calc(2)+'<div class="row tight">'+pill('COMPLETED')+btn('report','查看查核報告','file','link')+'</div>'+box(btn('journal','回顧三次預測','book','secondary')+btn('compare','比較其他情境','compare'));
+ }
+ $('#action').innerHTML=v;
+}
+
+const plot=$('#plot');
+const at=(el,x,y)=>{el.style.left=x+'px';el.style.top=y+'px'};
+function layout(){
+ const area=plot.getBoundingClientRect();
+ if(!area.width)return;
+ const pos=q=>{const r=$(q).getBoundingClientRect();return {x:r.left-area.left+r.width/2,y:r.top-area.top+r.height/2,w:r.width,h:r.height}};
+ const [u,a,b,d]=['u','a','b','d'].map(k=>pos('#actor-'+k+' svg'));
+ const card=pos('.agentcard');
+ const mobile=area.width<600;
+ let wires='',defs='';
+ coords={};
+ function edge(p,q,k,ix,color,dash,fromGap=0,toGap=0){
+  const angle=Math.atan2(q.y-p.y,q.x-p.x), ux=Math.cos(angle),uy=Math.sin(angle);
+  const x1=p.x+fromGap*ux, y1=p.y+fromGap*uy, x2=q.x-toGap*ux,y2=q.y-toGap*uy;
+  coords[k]=[x1,y1,x2,y2];coords[k.split('').reverse().join('')]=[x2,y2,x1,y1];
+  const name='cap'+k;
+  defs+='<marker id="'+name+'" orient="auto-start-reverse" refX="7" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" viewBox="0 0 8 8"><path d="m1 1 6 3-6 3" fill="none" stroke="'+color+'" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker>';
+  wires+='<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" stroke="'+color+'" stroke-width="2" fill="none" '+(dash?'stroke-dasharray="5 4"':'')+(ix===null?'':' marker-end="url(#'+name+')" marker-start="url(#'+name+')"')+'/>';
+  if(ix!==null)at($('#edge-'+ix),(x1+x2)/2,(y1+y2)/2)
+ }
+ const gap=u.w*.455;
+ edge(u,a,'ua',0,'#94a1bd',false,gap,gap);
+ edge(a,b,'ab',1,'#7865e9',false,mobile?a.h/2+58:gap,mobile?b.h/2+6:gap);
+ edge(b,d,'bd',2,'#26ac99',true,gap,gap);
+ edge(card,b,'cb',null,'#988cea',true,card.h/2,10);
+ $('#wires').innerHTML='<defs>'+defs+'</defs>'+wires;
+ if(run&&view==='lab')positionPacket();
+}
+function positionPacket(){
+ const k=events[run.i].edge,axis=coords[k],el=$('#packet');
+ if(!axis||!k){el.hidden=true;return}
+ const [a,b,c,d]=axis,frac=animateOK?.5-.5*Math.cos(Math.PI*Math.min(1,run.time/1480)):.5;
+ el.hidden=false;el.className=(k==='db'||k==='bd')?'mcp':'';
+ at(el,a+(c-a)*frac,b+(d-b)*frac);
+}
+function focusMap(toggle){
+ const el=$('#map'),b=$('[data-do=expand]');
+ el.classList.toggle('focused',toggle);
+ b.innerHTML=icon(toggle?'shrink':'expand');b.title=toggle?'縮回地圖':'放大地圖';b.setAttribute('aria-label',b.title);
+ document.body.classList.toggle('focus-mode',toggle);layout();if(!toggle)b.focus({preventScroll:true});
+}
+function mapText(){
+ const n=s.stage;
+ const playing=run&&view==='lab';
+ const last=playing?events[run.i]:null;
+ const cap=['點選地圖上的角色或連線，探索它們的工作。','點開 A2A 連線，看看 A 和 B 如何傳遞委託。','點開 MCP，確認 B 從哪裡取得規章。','點開報告，找出任務狀態和抵免額度的差別。'];
+ const checkpoint=inMoment()&&!run;
+ const actorHit=playing?run.i===2?'b':last.edge?.[1]:checkpoint?['a','b','a'][n]:'';
+ $('.agentcard').classList.toggle('highlight',checkpoint&&n===0&&s.phase!=='predict');
+ $('#edge-1').classList.toggle('highlight',checkpoint&&n===2&&s.phase!=='predict');
+ $$('.actor').forEach(t=>t.classList.toggle('hit',t.id==='actor-'+actorHit));
+ $('#talk').textContent=checkpoint?(['申請已送出',s.phase==='predict'?'查核中':'需要補交紀錄',s.phase==='predict'?'已補交紀錄':'收到查核結果'][n]):view==='compare'?'我想抵免 6 學分':run?(run.i>=9?'我已補交紀錄':'申請已送出'):['我想抵免 6 學分','正在查核中','需要補交紀錄','收到查核結果'][n];
+ const chip=$('#phaseChip');
+ if(checkpoint){
+  const predicting=s.phase==='predict';
+  chip.hidden=predicting;
+  chip.className='object phaseChip '+(n===1?'hold':'open');
+  chip.innerHTML=icon('code')+['檢查名片','查看補件要求','比對兩輪任務'][n];
+  const msg=predicting?'先預測，再觀看結果。預測不計分。':s.phase==='observe'?'對照兩列答案，從紀錄找出判斷依據。':'可重播剛才的互動，核對自己的解釋。';
+  $('#caption').innerHTML='<div class="captext">'+icon(predicting?'pause':'eye')+'<span>'+msg+'</span></div><div class="ctrl">'+(predicting?btn('locate','前往預測','tip',''):btn('rewatch','重播觀察','reset',''))+'</div>';
+  return;
+ }
+ chip.hidden=!!playing||view==='lab'&&!n;
+ const waiting=view==='compare'?amount()===null:n===2;
+ const state=waiting?'等待補件':view==='compare'?'可抵免 '+result(amount())+' 學分':n===1?'T001 · 查核中':'查看查核報告';
+ chip.className='object phaseChip '+(waiting?'hold':state.includes('查核中')?'open':'cleared');
+ chip.innerHTML=icon(waiting?'info':state.includes('查核中')?'clock':'file')+state;
+ $('#caption').innerHTML='<div class="captext">'+icon(playing?'mail':'touch')+'<span>'+(playing?last.what:view==='compare'?'點開查核狀態，比較每個案例的回應資料。':cap[n])+'</span></div><div class="ctrl">'+(playing?btn('pause',run.paused?'繼續':'暫停',run.paused?'play':'pause','')+btn('skip','快轉','stop',''):view==='lab'&&n?btn('replay','重播本段','reset',''):'')+'</div>';
+}
+const visibleIndex=()=>run?run.i:inMoment()&&s.phase==='predict'?moment().stopAt:firstLine();
+function logMarkup(e,id){
+ return '<button class="logitem" data-event="'+id+'"><span class="iconbg '+(e.edge?.includes('d')?'mcp':e.edge?.includes('u')||!id?'input':'')+'">'+icon(e.ic)+'</span><span class="target">'+e.from+(e.to?icon('route')+e.to:'')+'</span><span>'+e.what+'</span><span class="kind">'+e.tag+'</span><span class="info">'+icon('code')+'檢視</span></button>'
+}
+function log(){
+ if(view==='compare'){comparisonLog();return}
+ const count=visibleIndex();
+ const rows=count?Array.from({length:count},(_,i)=>i+1):[0];
+ const sorted=allLogs?rows:rows.slice().reverse().slice(0,3);
+ $('#history').innerHTML='<div class="row loghead"><h2>'+icon('log')+'互動紀錄<span>'+rows.length+'</span></h2>'+'<div class="log-tools">'+btn('journal','探究紀錄 '+noteCount()+'/3','book','')+(count>3?btn('allLogs',allLogs?'只看最近 3 筆':'查看全部紀錄','list',''):btn('how','如何閱讀紀錄','info',''))+'</div></div>'+sorted.map(i=>logMarkup(events[i],i)).join('');
+}
+function draw(){
+ const testing=view==='quiz';
+ $('#board').hidden=testing;$('#test').hidden=!testing;
+ $$('nav button').forEach(b=>{if(b.dataset.nav===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ if(testing){drawQuiz();return}
+ action();mapText();log();layout();
+}
+function tick(now){
+ if(!run||run.paused)return;
+ run.time+=Math.max(0,now-run.last);run.last=now;
+ if(run.time>1820){
+  if(run.i>=run.end){stopSegment();return}
+  run.time=0;run.i+=1;draw();say(events[run.i].what)
+ }
+ positionPacket();frame=requestAnimationFrame(tick)
+}
+function startSegment(to,mode='lead'){
+ if(run||!to||to>3)return;
+ const gate=moments[to-1].stopAt;
+ const i=(mode==='watch'||mode==='rewatch'?gate:ends[to-1])+1;
+ const end=mode==='lead'?gate:ends[to];
+ run={mode,to,i,end,time:0,paused:false,last:performance.now()};
+ allLogs=false;draw();say(events[run.i].what);
+ if(window.innerWidth<=1000||$('#map').getBoundingClientRect().top<0)$('#map').scrollIntoView({block:'start',behavior:'instant'});
+ frame=requestAnimationFrame(tick)
+}
+function stopSegment(){
+ if(!run)return;
+ cancelAnimationFrame(frame);
+ const {mode}=run;
+ if(mode==='lead')s.phase='predict';
+ run=null;$('#packet').hidden=true;
+ if($('#map').classList.contains('focused'))focusMap(false);
+ save();draw();
+ if(inMoment())locateExercise();else say($('#action').textContent)
+}
+function setPause(yes){
+ if(!run)return;cancelAnimationFrame(frame);
+ run.paused=yes;action();mapText();
+ if(!yes){run.last=performance.now();frame=requestAnimationFrame(tick)}
+}
+function navigate(dest){
+ if(run&&!run.paused)setPause(true);
+ if($('#map').classList.contains('focused'))focusMap(false);
+ if(dest!=='lab'){$('#packet').hidden=true;cancelAnimationFrame(frame)}
+ view=dest;
+ if(dest==='compare'&&!s.compareSeen.includes(String(s.choice))){s.compareSeen.push(String(s.choice));save()}
+ draw();window.scrollTo({top:0,behavior:'instant'});
+ if(run&&view==='lab')say('已暫停，可以繼續播放。')
+}
+const amount=()=>s.choice==='?'?null:+s.choice;
+const compareItems=['?',0,2,6];
+function compareAction(){
+ const n=amount(),limit=result(n),needs=n===null,match=limit===6;
+ $('#action').innerHTML='<div class="stepno">平行案例<span>已試 '+s.compareSeen.length+' / 4</span></div>'+titleBlock('換一份歷年紀錄','本次都申請 6 學分。試著只改變「先前已抵免」的資料。')+'<div class="choices" role="group" aria-label="先前已抵免學分">'+compareItems.map(v=>'<button data-choice="'+v+'" aria-pressed="'+(String(s.choice)===String(v))+'">'+(v==='?'?'未提供':v+' 學分')+'</button>').join('')+'</div><div class="ticket"><div><span>查核狀態</span>'+pill(needs?'INPUT_REQUIRED':'COMPLETED')+'</div><div><span>本次可抵免</span><b class="purple-text">'+(needs?'待補件':limit+' 學分')+'</b></div><div><span>第二輪覆核</span><b>'+(needs?'尚未判定':match?'無須覆核':'已覆核')+'</b></div></div><p>'+(needs?'缺少先前紀錄，B 無法判斷剩餘額度。':'上限 6 − 已抵免 '+n+' = 剩餘 '+limit+' 學分。'+(match?'兩方結論一致。':'與初估不同，依課堂規則覆核。'))+'</p>'+box(btn('quiz','進入隨堂挑戰','quiz'))
+}
+function comparisonLog(){
+ const n=amount();
+ $('#history').innerHTML='<div class="row loghead"><h2>'+icon('compare')+'四種情境對照</h2>'+detail('state','查看狀態說明','info')+'</div><div class="tablewrap"><table><thead><tr><th>先前已抵免</th><th>第一次查核狀態</th><th>本次可抵免</th><th>後續動作</th></tr></thead><tbody>'+compareItems.map(c=>{const wait=c==='?',v=wait?null:c,on=n===v;return '<tr class="'+(on?'active':'')+'"><td><button data-choice="'+c+'" aria-pressed="'+on+'">'+(on?icon('check'):'')+(wait?'未提供':c+' 學分')+'</button></td><td>'+pill(wait?'INPUT_REQUIRED':'COMPLETED')+'</td><td>'+(wait?'待補件':result(v)+' 學分')+'</td><td>'+(wait?'原任務等待中':v===0?'交付結果':'另開覆核任務')+'</td></tr>'}).join('')+'</tbody></table></div><p class="footnote">每列都是一次獨立模擬。第二輪覆核是本案例的應用規則，A2A 沒有強制要求。</p>'
+}
+
+function choose(v){s.choice=v;if(!s.compareSeen.includes(v))s.compareSeen.push(v);save();draw();say($('#action .ticket').innerText)}
+const score=()=>qs.reduce((a,q,i)=>a+(q[2]===s.quiz[i]?1:0),0);
+function drawQuiz(){
+ const root=$('#test');
+ if(s.finished){
+ root.innerHTML='<div class="quiz panel end"><div class="seal">'+icon('badge')+'</div><h2>完成隨堂挑戰</h2><p>答對 <b>'+score()+' / '+qs.length+'</b> 題　已探索 <b>'+s.seen.length+' / 20</b> 個名詞</p>'+btn('journal','探究紀錄 '+noteCount()+'/3','book','link')+'<div class="review">'+qs.map((q,i)=>'<button data-detail="'+q[4]+'"><span class="'+(q[2]===s.quiz[i]?'ok':'miss')+'">'+(q[2]===s.quiz[i]?'答對':'再看一次')+'</span><span>'+q[0]+'<small>'+q[3]+'</small></span>'+icon('book')+'</button>').join('')+'</div><div class="row wraprow">'+btn('retry','重新挑戰','reset','secondary')+btn('recordFile','下載學習紀錄','save')+'</div><p class="metanote">紀錄只保留在這台裝置，網站不會回傳作答資料。</p></div>';return
+ }
+ const i=s.q,q=qs[i],a=s.quiz[i],has=Number.isInteger(a);
+ root.innerHTML='<div class="quiz panel"><div class="stepno">隨堂挑戰<span>第 '+(i+1)+' 題，共 '+qs.length+' 題</span></div><div class="steps">'+qs.map((_,j)=>'<i class="'+(i>=j?'done':'')+'"></i>').join('')+'</div><h2>'+q[0]+'</h2><div class="options">'+q[1].map((t,j)=>'<button data-answer="'+j+'" '+(has?'disabled':'')+' class="'+(has&&j===q[2]?'correct':j===a?'wrong':'')+'"><b>'+('ABC'[j])+'</b><span>'+t+'</span>'+(has&&j===q[2]?icon('check'):j===a?icon('close'):'')+'</button>').join('')+'</div>'+(has?'<div class="feedback '+(a===q[2]?'donebox':'')+'" role="status"><b>'+(a===q[2]?'答對了':'再想一想，正確答案是 '+('ABC'[q[2]]))+'</b><p>'+q[3]+'</p></div><div class="metr">'+detail(q[4],'複習概念','book')+btn('nextQ',i===qs.length-1?'查看學習紀錄':'下一題')+'</div>':'<p class="metanote">選擇一個答案後，就可以查看解析。</p>')+'</div>'
+}
+function recordFile(){
+ const lines=['A2A Lab｜學分抵免模擬','課堂練習紀錄（由學生裝置產生，供自我複習）','隨堂挑戰　'+(s.finished?'答對 '+score()+' / '+qs.length+' 題':'尚未完成'),'引導模擬進度 '+(s.stage+1)+' / 4','名詞探索 '+s.seen.length+' / 20','已比較的歷年紀錄 '+(s.compareSeen.map(v=>v==='?'?'未提供':v+' 學分').join('、')||'尚未比較'),''];
+ lines.push(...notesExport());
+ if(!s.finished)lines.push('尚未完成');
+ else qs.forEach((q,i)=>lines.push((i+1)+'. '+q[0],'我的選擇　'+q[1][s.quiz[i]],'正確答案　'+q[1][q[2]],q[3],''));
+ lines.push('課後思考','如果將查核代理 B 換成另一個團隊開發的服務，A 需要重新確認哪些條件？','我的想法　');
+ download('A2A-學習紀錄.txt',lines.join('\\r\\n'),'text/plain');
+}
+function download(name,text,type){
+ const url=URL.createObjectURL(new Blob([text],{type:type+';charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+const modal=$('#modal'),inside=$('#inside');
+function dialog(title,content,id,back=false){
+ if(!modal.open){stack=[];wasPlaying=!!run&&!run.paused&&view==='lab';if(wasPlaying)setPause(true)}
+ else if(!back&&modalScreen!==id)stack.push(modalScreen);
+ modalScreen=id;
+ inside.innerHTML='<div class="modhead"><h2 id="modal-title">'+title+'</h2><button class="square" aria-label="關閉" data-do="close">'+icon('close')+'</button></div><div class="modbody">'+content+'</div><div class="modfoot">'+(stack.length?btn('back','返回上一層','','secondary'):'')+btn('close','回到課堂','','soft')+'</div>';
+ if(!modal.open)modal.showModal();
+ modal.scrollTop=0;inside.querySelector('[data-do="close"]').focus({preventScroll:true});
+}
+modal.addEventListener('close',()=>{if(wasPlaying&&run&&view==='lab')setPause(false);wasPlaying=false;modalScreen=null;stack=[]});
+modal.addEventListener('click',e=>{if(e.target===modal&&e.clientX&&!inside.contains(e.target))modal.close()});
+const tags=keys=>'<div class="tags">'+keys.map(k=>detail(k,terms[k][0],'','tag')).join('')+'</div>';
+const dataBlock=(o,title='查看 JSON 範例')=>o?'<details><summary>'+icon('code')+title+'</summary>'+code(o)+'</details>':'';
+function openScreen(id,back=false){
+ let title='',body='';
+ if(id==='evidence'&&inMoment()&&s.phase!=='predict'){
+  title=moment().name+'的關鍵紀錄';body=evidenceBody(moment())
+ }else if(id==='journal'){
+  title='我的探究紀錄';body=journal()
+ }else if(id.startsWith('detail-')){
+  const k=id.slice(7),[eng,cn,meaning,ex,o]=terms[k];mark(k);title=cn;
+  const mini={user:'u',client:'a',server:'b',tool:'d'}[k];
+  let special='';
+  if(k==='card')special='<div class="ticket"><div><span>技能</span><b>學分抵免查核</b></div><div><span>串流與推播</span><b>均未啟用</b></div><div><span>輸出</span><b>JSON</b></div><div><span>通訊介面</span><b>JSON-RPC · v1.0</b></div></div>';
+  if(k==='state')special='<div class="ticket">'+[['已受理','SUBMITTED'],['處理中','WORKING'],['等待補件','INPUT_REQUIRED'],['等待驗證或授權','AUTH_REQUIRED'],['成功完成','COMPLETED'],['執行失敗','FAILED'],['取消','CANCELED'],['拒絕執行','REJECTED'],['未指定','UNSPECIFIED']].map(([label,v])=>'<div><span>'+label+'</span>'+pill(v)+'</div>').join('')+'</div><p class="metanote">狀態名稱省略共同前綴 TASK_STATE_。完成、失敗、取消與拒絕為終止狀態。</p>';
+  if(k==='a2a')special='<div class="note">A 委託 B 判定額度，使用 A2A。B 讀取規章工具，使用 MCP。</div>';
+  if(k==='tool'||k==='mcp')special='<div class="note"><b>模擬規章 · 第 3 條</b><br>'+rule.text+'</div>';
+  if(k==='context')special='<div class="ticket"><div><span>互動脈絡</span><b>C001</b></div><div><span>首次查核</span><b>T001</b></div><div><span>第二輪覆核</span><b>T002</b></div></div>';
+  if(k==='artifact'&&view==='lab'&&s.stage<3)special='<div class="note">以下為完成後的範例資料，可能提前揭示結果。</div>';
+  body='<div class="def"><div><h3>'+eng+'</h3><p>'+meaning+'</p></div>'+(mini?$('#actor-'+mini+' svg').outerHTML.replace(/(id="|url\(#)([a-zA-Z]+)/g,'$1copy$2'):'')+'</div>'+special+'<div><h4>在本案例中</h4><p>'+ex+'</p></div>'+dataBlock(o)+'<div><h4>相關概念</h4>'+tags(related[k]||[])+'</div>';
+ }else if(id.startsWith('event-')){
+  const e=events[+id.slice(6)];title=e.tag;
+  body='<div><div class="stepno">'+e.from+(e.to?'　傳給　'+e.to:'')+'</div><h3>'+e.what+'</h3></div><p>'+e.explain+'</p>'+dataBlock(e.obj,e.tag==='MCP'||e.tag==='查核依據'||e.edge?.includes('u')||e.edge===null?'查看模擬資料':'查看協定資料（JSON 節錄）')+'<div><h4>點開名詞</h4>'+tags(e.topics)+'</div>';
+ }else if(id==='glossary'){
+  title='名詞圖鑑';
+  body='<div><p>已探索 <b class="purple-text">'+s.seen.length+' / 20</b> 個核心名詞</p><progress value="'+s.seen.length+'" max="20"></progress></div>';
+  [[0,4,'參與角色'],[4,9,'身分與能力'],[9,15,'溝通與任務'],[15,20,'進度與權限']].forEach(([a,b,t])=>{body+='<div><h4>'+t+'</h4><div class="gloss">'+core.slice(a,b).map(k=>'<button data-detail="'+k+'"><span><strong>'+terms[k][0]+'</strong><small>'+terms[k][1]+'</small></span>'+(s.seen.includes(k)?'<span class="yes">'+icon('check')+'<span class="sr-only">已讀</span></span>':icon('plus'))+'</button>').join('')+'</div></div>'});
+  body+='<div><h4>延伸概念</h4>'+tags(['a2a','mcp','tool'])+'</div>';
+ }else if(id==='mycase'){
+  title='我的抵免申請';const prior=view==='compare'?amount():(visibleIndex()>=9?2:null);
+  body=ticket(prior)+'<div class="note">教學用抵免辦法第 3 條<br>'+rule.text+'</div><p>這是虛構的課堂案例。為了聚焦代理人的協作，我們只考慮累計上限，假設其他條件都符合。</p>'+dataBlock({...claim,priorCredits:prior},'查看模擬申請表資料')+tags(['user','client']);
+ }else if(id==='scenario'){
+  const n=amount();
+  title='平行案例的查核回應';
+  const caseData=n===null?task('INPUT_REQUIRED'):task('COMPLETED','T001',report('R001',n));
+  body=(n===null?'<p>未提供歷年紀錄。代理人 B 會在任務狀態中附上補件訊息，等待 A 向你取得需要的資料。</p>':calc(n)+'<p>查核已完成。報告中的 eligibleCredits 表示可抵免的學分，eligibleInFull 表示能否全額抵免。</p>')+code(caseData)+tags(['state','artifact','message']);
+ }else if(id==='report'){
+  title='學分抵免查核報告';body=calc(2)+'<div class="note">第 3 條規定累計不得超過 6 學分。扣除過去 2 學分，本次最多抵免 4 學分。</div><p>主張代理 A 原先暫估 6 學分。B 查核後回報 4 學分，兩方結論有差異，系統自動再次覆核。</p><div class="ticket"><div><span>共同脈絡</span><b>C001</b></div><div><span>首次查核 T001</span><b>4 學分</b></div><div><span>再次覆核 T002</span><b>4 學分</b></div></div>'+dataBlock(task('COMPLETED','T002',report('R002')),'查看已完成的 Task 與 Artifact')+tags(['state','artifact','context']);
+ }else if(id==='how'){
+  title='如何閱讀互動紀錄';body='<p>每一行是一次動作。點選紀錄，看看資料由誰送出、由誰接收，以及傳遞了哪些欄位。</p><div class="note">先在圖中點開兩位代理人，再送出申請。當信封移動時，按「暫停」或直接點開信封，就能檢查內容。</div><p>預設顯示最近三筆。展開全部後，就能按時間順序從頭查看。</p>'+tags(['message','task','artifact']);
+ }else if(id==='restart'){
+  title='重新開始模擬？';body='<p>重設申請會清除這次的三個預測與解釋。可先下載學習紀錄，保留本次探究的內容。</p>'+(hasResult()?btn('recordFile','下載學習紀錄','save','secondary'):'')+btn('resetCase','重設申請與三個情境','reset')+btn('resetAll','清除本機全部學習進度','','secondary');
+ }else if(id==='guide'){
+  title='30 分鐘教學指南';
+  body='<div class="note"><b>由學生扮演申請人</b><br>送件後會自動停下 3 次。學生先預測，再看代理人互動。動畫結束後，請對照「我的預測」和「預期答案」，指出支持答案的紀錄。接著寫下解釋或與同學討論。預測不計分，自由作答由學生對照參考解釋。</div>'+
+  '<div class="guide">'+[['0–3','送出申請','分組或個人操作。說明申請人身分與累計上限，請學生送件。'],['3–9','情境一　尋找查核代理','先猜 A 如何確認 B 能接案。觀察名片、查看 skills 與 streaming，再解釋兩者的分工。'],['9–15','情境二　歷年紀錄缺漏','判斷 B 會怎麼做。找出 T001 的狀態和補件要求，解釋為何缺資料不能直接填 0。完成後補交紀錄。'],['15–22','情境三　同案再次覆核','先猜已完成的 T001 會怎麼處理。核對 C001、T001 和 T002，說明為何補件與覆核採用不同做法。'],['22–26','比較案例','切換未提供、0、2、6 學分。請同學舉例說明查核完成與核准額度有何差異。'],['26–30','隨堂挑戰','完成原有 6 題，回顧三次預測與參考解釋。需要留存的學生可自行下載學習紀錄。']].map(x=>'<div><b>'+x[0]+' 分</b><div><strong>'+x[1]+'</strong><p>'+x[2]+'</p></div></div>').join('')+'</div>'+
+  '<div><h4>模擬範圍</h4><p>這是申請流程的教學重演。A 初估全額符合，B 自行重查原文。意見不同就另啟一輪覆核，是本案例的設計。查詢紀錄來自模擬，正式系統仍需另行驗證。協定欄位採用 A2A v1.0，省略網路傳輸的外層封裝。</p></div>'+
+  '<div><h4>進度與隱私</h4><p>個人解釋與進度只存在目前的瀏覽器。請勿輸入真實個資。口頭討論只會記錄選項，不會錄音。共用電腦請在課後清除學習進度。若瀏覽器停用儲存，關閉後會失去進度。可從「探究紀錄」或挑戰結果下載文字紀錄。</p></div>'+
+  '<div><h4>離線授課與 GitHub Pages</h4><p>下載單檔，雙擊即可離線操作。要開放給全班使用，請將它以 index.html 放到 GitHub 儲存庫根目錄，在 Settings 的 Pages 選 Deploy from a branch，指定 main 與 /(root)。</p></div>'+
+  btn('export','下載單檔網站','save')+
+  '<div><h4>課後閱讀（需連網）</h4><div class="readings">'+[['topics/key-concepts/','A2A 核心概念'],['topics/life-of-a-task/','任務生命週期'],['topics/a2a-and-mcp/','A2A 與 MCP'],['specification/','官方協定規格']].map(([u,t])=>'<a href="https://a2a-protocol.org/latest/'+u+'" target="_blank" rel="noopener noreferrer">'+t+icon('external')+'</a>').join('')+'</div></div>';
+ }else{return}
+ dialog(title,body,id,back)
+}
+
+function doAction(act){
+ if(['guide','glossary','mycase','report','how','restart','journal'].includes(act)){openScreen(act);return}
+ if(['observe','explain','evidence','revise','reveal','finishMoment'].includes(act)){poeAction(act);return}
+ switch(act){
+  case 'locate':locateExercise();break;
+  case 'rewatch':if(inMoment()&&s.phase!=='predict')startSegment(s.stage+1,'rewatch');break;
+  case 'expand':focusMap(!$('#map').classList.contains('focused'));break;
+  case 'submit':startSegment(1);break;
+  case 'follow':startSegment(2);break;
+  case 'record':s.history=true;save();action();say('紀錄顯示，已抵免 2 學分。');$('#action .primary')?.focus({preventScroll:true});break;
+  case 'supplement':startSegment(3);break;
+  case 'packet':if(run)openScreen('event-'+run.i);break;
+  case 'pause':if(run)setPause(!run.paused);break;
+  case 'skip':stopSegment();break;
+  case 'replay':startSegment(s.stage,'replay');break;
+  case 'allLogs':allLogs=!allLogs;log();break;
+  case 'compare':case 'quiz':navigate(act);break;
+  case 'nextQ':if(!Number.isInteger(s.quiz[s.q]))break;if(s.q===qs.length-1)s.finished=true;else s.q++;save();drawQuiz();$('#test').scrollIntoView({block:'nearest'});break;
+  case 'retry':s.q=0;s.quiz=[];s.finished=false;save();drawQuiz();window.scrollTo(0,0);break;
+  case 'recordFile':recordFile();break;
+  case 'export':exportWebsite();break;
+  case 'stageData':if(inMoment())poeAction('evidence');else if(view==='compare')openScreen('scenario');else if(s.stage===3)openScreen('report');else openScreen('event-'+(s.stage===1?4:7));break;
+  case 'close':modal.close();break;
+  case 'back':openScreen(stack.pop(),true);break;
+  case 'resetAll':case 'resetCase':wasPlaying=false;modal.close();cancelAnimationFrame(frame);run=null;$('#packet').hidden=true;allLogs=false;
+    if(act==='resetAll')s=fresh();else{s.stage=0;s.history=false;s.phase='idle';s.notes=blankNotes()}
+    mark();save();navigate('lab');say('已重設申請');break;
+ }
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ const d=b.dataset;
+ if(d.do)doAction(d.do);
+ else if(d.nav)navigate(d.nav);
+ else if(d.detail)openScreen('detail-'+d.detail);
+ else if(d.event!==undefined)openScreen('event-'+d.event);
+ else if(d.choice!==undefined){choose(d.choice);$('#action [data-choice="'+d.choice+'"]')?.focus({preventScroll:true})}
+ else if(d.answer!==undefined&&!Number.isInteger(s.quiz[s.q])){s.quiz[s.q]=+d.answer;save();drawQuiz();$('#test [data-do=nextQ]')?.focus({preventScroll:true})}
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!modal.open&&$('#map').classList.contains('focused'))focusMap(false)
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&run&&!run.paused)setPause(true)});
+new ResizeObserver(()=>layout()).observe(plot);window.addEventListener('resize',layout);
+mark();draw();document.fonts.ready.then(layout);
+
+
+</script>
+</body>
+</html>
